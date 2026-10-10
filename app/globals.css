@@ -3,24 +3,77 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --mainPrimary: #003e43;
+  --mainTrinity: #4fb3bf;
 }
 
+@utility container {
+  margin: auto;
+  max-width: 1366px;
+}
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-main-primary: #003e43;
+  --color-main-trinity: #4fb3bf;
+  --color-main-secondary: #00838f;
+  --color-body: #dbeef6;
+  --color-white-80: #ffffffcc;
+  --color-text-black: #222427;
+  --color-text-black: #222427;
+  --color-stroke: #717c94;
+  --color-red: #ff3737;
+  --color-gray: #f2f2f2;
+  --text-md: "16px";
+  --radius-normal: 3px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  position: relative;
+  * {
+    transition: all 0.3s;
+    &::first-letter {
+      text-transform: uppercase;
+    }
+  }
 }
+input:focus,
+select:focus {
+  outline: none;
+}
+button{
+  cursor: pointer;
+}
+::-webkit-scrollbar-button:single-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+::-webkit-scrollbar-button:start:decrement,
+::-webkit-scrollbar-button:end:increment {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 63px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #717c94;
+  border-radius: 4px;
+  opacity: 60%;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
