@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #dbeef6;
   --foreground: #171717;
   --mainPrimary: #003e43;
   --mainTrinity: #4fb3bf;
@@ -15,13 +15,14 @@
   --color-main-primary: #003e43;
   --color-main-trinity: #4fb3bf;
   --color-main-secondary: #00838f;
+  --color-bg-main: #eff5f4;
   --color-body: #dbeef6;
   --color-white-80: #ffffffcc;
-  --color-text-black: #222427;
   --color-text-black: #222427;
   --color-stroke: #717c94;
   --color-red: #ff3737;
   --color-gray: #f2f2f2;
+  --color-alert-red: #d62027;
   --text-md: "16px";
   --radius-normal: 3px;
 }
@@ -34,12 +35,13 @@ body {
       text-transform: uppercase;
     }
   }
+  background-color: var(--background);
 }
 input:focus,
 select:focus {
   outline: none;
 }
-button{
+button {
   cursor: pointer;
 }
 ::-webkit-scrollbar-button:single-button {
@@ -76,4 +78,3 @@ button{
 ::-webkit-scrollbar-thumb:hover {
   background: #9ca3af;
 }
-
