@@ -10,8 +10,11 @@
 @utility container {
   margin: auto;
   max-width: 1366px;
+  @apply px-2 md:px-5;
 }
 @theme inline {
+  --font-audiowide: var(--next-font-audiowide), sans-serif;
+  --font-jost: var(--next-font-jost), sans-serif;
   --color-main-primary: #003e43;
   --color-main-trinity: #4fb3bf;
   --color-main-secondary: #00838f;
@@ -25,6 +28,15 @@
   --color-alert-red: #d62027;
   --text-md: "16px";
   --radius-normal: 3px;
+  --shadow-inner-soft: inset 0 0 3px 1px #00000047;
+  --breakpoint-md: 48rem; /* 768px*/
+  --breakpoint-lg: 80rem; /* 1280px */
+  --breakpoint-xl: 96rem; /* 1536px */
+}
+@layer base {
+  h1 {
+    @apply font-bold text-[50px] leading-[100%];
+  }
 }
 
 body {

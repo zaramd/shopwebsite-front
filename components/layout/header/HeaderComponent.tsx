@@ -41,12 +41,17 @@ const HeaderComponent = () => {
     },
   ];
   return (
-    <header>
+    <header className="relative">
       {/* Mobile Header */}
-      <div className="w-full md:hidden">
+      <div
+        className="w-full md:hidden absolute left-[50%]
+         bottom-0 z-10 translate-y-full translate-x-[-50%]"
+      >
         <div className="pt-5 w-full bg-main-primary"></div>
+
         <HeaderSearch />
       </div>
+
       {/* Menu in mobile */}
       <div className="fixed bottom-0 inset-x-0 z-10 w-full bg-white shadow-[0px_-1px_4px_0px_#0000001F] md:hidden">
         <div className="grid grid-cols-5 ">
@@ -98,7 +103,7 @@ const HeaderComponent = () => {
       {/*  Desktop Header  */}
       <div className="hidden md:grid">
         <div className="bg-main-primary py-3 shadow-[0_5px_20px_0px_#00000080]">
-          <div className="container flex items-center justify-between px-0 md:px-5 ">
+          <div className="container flex items-center justify-between ">
             {/* LOGO PART  */}
             <div>
               <span className="font-bold text-[32px] leading-10.75 text-main-trinity">
@@ -145,7 +150,10 @@ const HeaderComponent = () => {
             </div>
           </div>
         </div>
-        <div className="container max-w-195">
+        <div
+          className="container max-w-195 absolute left-[50%]
+         bottom-0 z-10 translate-y-full translate-x-[-50%]"
+        >
           <HeaderSearch />
         </div>
       </div>
