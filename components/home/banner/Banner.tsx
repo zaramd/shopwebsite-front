@@ -85,8 +85,8 @@ const Banner = () => {
         {heroSlides.map((slide) => (
           <div key={slide.id} className="w-full shrink-0">
             <div className={` ${slide.bgColor}`}>
-              <div className="container grid gap-5 md:grid-cols-2 md:justify-around pt-30 pb-[102%] md:pb-[25%] md:pt-[79px] lg:pb-[59px] lg:pt-[59px]">
-                <div className="flex flex-col gap-5 items-center md:items-start">
+              <div className="container flex flex-col-reverse md:flex-row lg:grid gap-5 lg:grid-cols-2 md:justify-around pt-30  md:pt-[79px] pb-[59px] md:pb-60 lg:pt-[59px]">
+                <div className="flex flex-col gap-5 items-center md:items-start mt-90 md:mt-0">
                   <h1 className={slide.titleColor}>
                     A Flag Above
                     <br />
