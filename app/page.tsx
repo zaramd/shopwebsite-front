@@ -1,6 +1,7 @@
 import Banner from "@/components/home/banner/Banner";
 import Categories from "@/components/home/Categories";
 import Features from "@/components/home/Features";
+import MostSales from "@/components/home/MostSales";
 import SpecialSales from "@/components/home/specialSales/SpecialSales";
 
 export default function Home() {
@@ -11,6 +12,8 @@ export default function Home() {
       <Features />
       <SpecialSales />
       <Categories />
+      <MostSales/>
+
     </div>
   );
 }

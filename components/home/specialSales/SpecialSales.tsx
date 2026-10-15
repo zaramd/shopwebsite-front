@@ -1,7 +1,6 @@
 import EmblaCarousel from "@/components/slider/EmblaCarousel";
 import ProductCard from "../../cards/ProductCard";
 import OutlineArrowRightIcon from "../../icons/OutlineArrowRightIcon";
-
 import { EmblaOptionsType } from "embla-carousel";
 
 const options: EmblaOptionsType = { dragFree: true, loop: false };

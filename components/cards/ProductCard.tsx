@@ -8,7 +8,7 @@ const ProductCard = ({ showLaptop }: PropsInterface) => {
   return (
     <div
       className="relative w-full flex flex-col gap-3.75 py-2.5 rounded-lg cursor-pointer 
-    bg-[linear-gradient(159.53deg,rgba(219,238,246,0.4)_1.09%,rgba(219,238,246,0.3)_99.09%)] backdrop-blur-[50px] group"
+    bg-[linear-gradient(159.53deg,rgba(219,238,246,0.4)_1.09%,rgba(219,238,246,0.3)_99.09%)] backdrop-blur-[10px] group"
     >
       <div className="relative shrink-0 w-full h-50 pt-2.5">
         <Image
@@ -42,8 +42,8 @@ const ProductCard = ({ showLaptop }: PropsInterface) => {
         </span>
       </div>
       <div
-        className="absolute top-0 w-full h-full p-5 flex flex-col gap-3.75 opacity-0 rounded-lg transition-all duration-600 group-hover:opacity-100 
-      backdrop-blur-[20px] bg-linear-[159.53deg] from-white/40 from-1.09% to-white/30 to-99.09%"
+        className="absolute top-0 w-full h-full p-5 flex flex-col gap-3.75 opacity-0 rounded-lg transition-all duration-600 group-hover:opacity-100
+      group-active:opacity-100 backdrop-blur-[20px] bg-linear-[159.53deg] from-white/40 from-1.09% to-white/30 to-99.09%"
       >
         <div className="grid">
           <div className="flex items-center gap-1.25 p-1.25 bg-white shadow-[0_0_3px_0_#00000066] rounded-t-lg">
