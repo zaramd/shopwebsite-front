@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../assets/css/slider.css";
 
 :root {
   --background: #dbeef6;
@@ -10,7 +11,7 @@
 @utility container {
   margin: auto;
   max-width: 1366px;
-  @apply px-2 md:px-5;
+  @apply px-2 md:px-5 lg:max-w-[1506px];
 }
 @theme inline {
   --font-audiowide: var(--next-font-audiowide), sans-serif;

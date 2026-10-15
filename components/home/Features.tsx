@@ -4,7 +4,7 @@ const Features = () => {
   return (
     <div className="container">
       <div className="grid items-center justify-center gap-2.5 py-2.5 overflow-x-hidden md:flex flex-wrap md:justify-between">
-        {Array.from({ length: 3 }, (_, i) => (
+        {Array.from({ length: 4 }, (_, i) => (
           <div key={i} className="flex gap-0.5 items-center justify-center">
             <Image
               width="40"
