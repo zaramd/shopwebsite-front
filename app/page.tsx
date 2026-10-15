@@ -1,7 +1,7 @@
 import Banner from "@/components/home/banner/Banner";
+import Categories from "@/components/home/Categories";
 import Features from "@/components/home/Features";
 import SpecialSales from "@/components/home/specialSales/SpecialSales";
-import Image from "next/image";
 
 export default function Home() {
   return (
@@ -9,7 +9,8 @@ export default function Home() {
       {/* Banner Section  */}
       <Banner />
       <Features />
-      <SpecialSales/>
+      <SpecialSales />
+      <Categories />
     </div>
   );
 }

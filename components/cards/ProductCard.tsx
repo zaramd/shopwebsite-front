@@ -6,7 +6,10 @@ interface PropsInterface {
 }
 const ProductCard = ({ showLaptop }: PropsInterface) => {
   return (
-    <div className="relative w-full flex flex-col gap-3.75 py-2.5 rounded-lg cursor-pointer bg-[linear-gradient(159.53deg,rgba(219,238,246,0.4)_1.09%,rgba(219,238,246,0.3)_99.09%)] backdrop-blur-[50px] group">
+    <div
+      className="relative w-full flex flex-col gap-3.75 py-2.5 rounded-lg cursor-pointer 
+    bg-[linear-gradient(159.53deg,rgba(219,238,246,0.4)_1.09%,rgba(219,238,246,0.3)_99.09%)] backdrop-blur-[50px] group"
+    >
       <div className="relative shrink-0 w-full h-50 pt-2.5">
         <Image
           fill
