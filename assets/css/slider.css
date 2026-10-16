@@ -1,0 +1,30 @@
+.embla {
+  width: 100%;
+  margin: auto;
+  --slide-spacing: 1rem;
+  --slide-size: 100%;
+  --md-slide-size: 20%;
+}
+
+.embla__viewport {
+  overflow-x: hidden;
+  @apply w-full h-full;
+}
+
+.embla__container {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+  margin-left: calc(var(--slide-spacing) * -1);
+}
+
+.embla__slide {
+  transform: translate3d(0, 0, 0);
+  padding-left: var(--slide-spacing);
+  @apply grow-0 shrink-0 basis-full h-full max-w-full md:basis-[var(--md-slide-size)] md:max-w-[var(--md-slide-size)];
+}
+
+.embla__slide__number {
+  user-select: none;
+}
+
+
