@@ -59,7 +59,7 @@ export const PrevButton = (props: PropType) => {
 
   return (
     <button
-      className="w-10 h-12.5 flex items-center justify-center p-2 transition-all bg-body rounded-r-full ml-2.5 hover:bg-[#aed7e9]"
+      className="w-10 h-12.5 flex items-center justify-center p-2 transition-all bg-body rounded-r-full ml-2.5 hover:bg-[#aed7e9] hover:shadow-2xl"
       type="button"
       {...restProps}
     >
@@ -76,7 +76,7 @@ export const NextButton = (props: PropType) => {
 
   return (
     <button
-      className="w-10 h-12.5 flex items-center justify-center p-2 transition-all bg-body rounded-l-full mr-2.5 hover:bg-[#aed7e9]"
+      className="w-10 h-12.5 flex items-center justify-center p-2 transition-all bg-body rounded-l-full mr-2.5 hover:bg-[#aed7e9] hover:shadow-2xl"
       type="button"
       {...restProps}
     >
