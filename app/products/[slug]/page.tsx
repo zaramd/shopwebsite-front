@@ -4,7 +4,12 @@ interface Props {
 
 const ProductPage = async ({ params }: Props) => {
   const { slug } = await params;
-  return <div>ProductPage {slug}</div>;
+  return (
+    <div className="flex">
+      ProductPage
+      <span className=""> </span>
+    </div>
+  );
 };
 
 export default ProductPage;

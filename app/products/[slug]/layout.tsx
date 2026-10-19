@@ -2,7 +2,7 @@ import { ReactNode } from "react";
 
 const ProductLayout = ({ children }: { children: ReactNode }) => {
   return (
-    <div>
+    <div className="container">
       <div>this is product layout </div>
       {children}
     </div>

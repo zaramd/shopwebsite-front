@@ -1,13 +1,7 @@
-"use client";
 import Link from "next/link";
 import MenuIcon from "../../icons/MenuIcon";
-import ShoppingCartIcon from "../../icons/ShoppingCartIcon";
 import ScaleTwo from "../../icons/ScaleTwo";
 import UserIcon from "../../icons/UserIcon";
-import ActionBtn from "../../btn/ActionBtn";
-import TickSquareIcon from "../../icons/TickSquareIcon";
-import CartCard from "../../pages/cart/CartCard";
-import SearchStatusIcon from "../../icons/SearchStatusIcon";
 import HeaderSearch from "./HeaderSearch";
 import ShoppingCart from "./ShoppingCart";
 import HomeFilledIcon from "@/components/icons/HomeFilledIcon";
@@ -18,85 +12,90 @@ import SaleStrokeIcon from "@/components/icons/SaleStrokeIcon";
 import BasketFilledStroke from "@/components/icons/BasketFilledStroke";
 import UserStrokeIcon from "@/components/icons/UserStrokeIcon";
 import UserFilledIcon from "@/components/icons/UserFilledIcon";
-import MenuRectangleLeft from "@/components/icons/MenuRectangleLeft";
-import MenuRectangleRight from "@/components/icons/MenuRectangleRight";
+import NavLink from "./NavLink";
+import { MobileMenueInterface } from "@/services/types";
+import Logo from "../Logo";
 
+const menuItems = [
+  {
+    label: "mobile",
+    to: "/mobile",
+  },
+  {
+    label: "laptop",
+    to: "/",
+  },
+  {
+    label: "tablet",
+    to: "/",
+  },
+  {
+    label: "tablet",
+    to: "/",
+  },
+];
 const HeaderComponent = () => {
-  const menuItems = [
+  const navLinkItems: MobileMenueInterface[] = [
     {
-      label: "mobile",
-      to: "/",
+      exact: true,
+      title: "Home",
+      isSpecial: false,
+      hasNumber: false,
+      icon: <HomeStrokeIcon />,
+      activeIcon: <HomeFilledIcon />,
+      href: "/",
     },
     {
-      label: "laptop",
-      to: "/",
+      exact: false,
+      title: "categories",
+      isSpecial: false,
+      hasNumber: false,
+      icon: <CategoriesStrokeIcon />,
+      activeIcon: <CategoriesFilledIcon />,
+      href: "/categories",
     },
     {
-      label: "tablet",
-      to: "/",
+      exact: false,
+      title: "sales",
+      isSpecial: true,
+      hasNumber: false,
+      icon: <SaleStrokeIcon />,
+      activeIcon: <SaleStrokeIcon />,
+      href: "/sales",
     },
     {
-      label: "tablet",
-      to: "/",
+      exact: false,
+      title: "Cart",
+      isSpecial: false,
+      hasNumber: true,
+      icon: <BasketFilledStroke />,
+      activeIcon: <BasketFilledStroke />,
+      href: "/cart",
+    },
+    {
+      exact: false,
+      title: "Profile",
+      isSpecial: false,
+      hasNumber: false,
+      icon: <UserStrokeIcon />,
+      activeIcon: <UserFilledIcon />,
+      href: "/profile",
     },
   ];
   return (
     <header className="relative">
       {/* Mobile Header */}
-      <div
-        className="w-full md:hidden absolute left-[50%]
-         bottom-0 z-10 translate-y-full translate-x-[-50%]"
-      >
+      <div className="w-full md:hidden absolute left-[50%] bottom-0 z-10 translate-y-full translate-x-[-50%]">
         <div className="pt-5 w-full bg-main-primary"></div>
-
         <HeaderSearch />
       </div>
 
       {/* Menu in mobile */}
       <div className="fixed bottom-0 inset-x-0 z-10 w-full bg-white shadow-[0px_-1px_4px_0px_#0000001F] md:hidden">
         <div className="grid grid-cols-5 ">
-          {/* Home  */}
-          <div className="flex flex-col items-center justify-center gap-0.5 text-text-black py-2.5 px-5">
-            <HomeStrokeIcon />
-            {/* <HomeFilledIcon /> */}
-            <span className="font-normal text-xs leading-[100%]">home</span>
-          </div>
-          {/* Categories  */}
-          <div className="flex flex-col items-center justify-center gap-0.5 text-text-black py-2.5 px-5">
-            <CategoriesStrokeIcon />
-            {/* <CategoriesFilledIcon /> */}
-            <span className="font-normal text-xs leading-[100%]">
-              categories
-            </span>
-          </div>
-          {/* sales  */}
-          <div className="relative">
-            <div
-              className="absolute w-19 h-19 rounded-full flex items-center justify-center bg-main-primary text-white border-[5px]
-             border-bg-main top-0 right-[50%] translate-y-[-50%] translate-x-[50%]"
-            >
-              <SaleStrokeIcon />
-            </div>
-          </div>
-          {/* Shopping Cart  */}
-          <div className="flex flex-col items-center justify-center gap-0.5 text-text-black py-2.5 px-5">
-            <div className="relative">
-              <BasketFilledStroke />
-              <span
-                className="absolute bottom-0 right-0 translate-y-[40%] translate-x-[50%] bg-alert-red rounded-xs font-semibold text-[6px] 
-              leading-[190%] text-white px-1 border border-white overflow-hidden"
-              >
-                2
-              </span>
-            </div>
-            <span className="font-normal text-xs leading-[100%]">Cart</span>
-          </div>
-          {/* Profile  */}
-          <div className="flex flex-col items-center justify-center gap-0.5 text-text-black py-2.5 px-5">
-            <UserStrokeIcon />
-            {/* <UserFilledIcon /> */}
-            <span className="font-normal text-xs leading-[100%]">Profile</span>
-          </div>
+          {navLinkItems.map((item, i) => (
+            <NavLink key={i} navLinkItem={item} />
+          ))}
         </div>
       </div>
 
@@ -104,13 +103,8 @@ const HeaderComponent = () => {
       <div className="hidden md:grid">
         <div className="bg-main-primary py-3 shadow-[0_5px_20px_0px_#00000080]">
           <div className="container flex items-center justify-between ">
-            {/* LOGO PART  */}
-            <div>
-              <span className="font-bold text-[32px] leading-10.75 text-main-trinity">
-                LOGO
-              </span>
-            </div>
-            {/* CATEGORIES  */}
+            <Logo />
+            {/* Categories  */}
             <div className="flex items-center gap-7.5">
               <button type="button" className="flex items-center gap-1.5 group">
                 <MenuIcon customClass="transition-transform duration-200 group-hover:rotate-90" />
@@ -132,12 +126,12 @@ const HeaderComponent = () => {
               ))}
             </div>
             <div className="flex items-center gap-7">
-              {/* CART AND COMPARE PART  */}
+              {/* Cart And Compare Part  */}
               <div className="flex items-center gap-3.5">
                 <ShoppingCart />
                 <ScaleTwo />
               </div>
-              {/* USER ACCOUNT PART  */}
+              {/* User Account Part */}
               <Link
                 href="/"
                 className="flex items-center gap-2.5 p-2.5 rounded-normal bg-white text-text-black transition-all hover:bg-main-secondary hover:text-white"
@@ -150,10 +144,7 @@ const HeaderComponent = () => {
             </div>
           </div>
         </div>
-        <div
-          className="container max-w-195 absolute left-[50%]
-         bottom-0 z-10 translate-y-full translate-x-[-50%]"
-        >
+        <div className="container max-w-195 absolute left-[50%] bottom-0 z-10 translate-y-full translate-x-[-50%]">
           <HeaderSearch />
         </div>
       </div>

@@ -6,6 +6,7 @@ export const audioWide = localFont({
   style: "normal",
   variable: "--next-font-audiowide",
   display: "swap",
+  preload: false,
 });
 
 export const jost = localFont({

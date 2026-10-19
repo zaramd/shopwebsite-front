@@ -9,7 +9,7 @@ const ShoppingCart = () => {
       <button type="button" className="pl-10">
         <ShoppingCartIcon />
       </button>
-      <div className="absolute top-6.25 right-0 z-10 w-108 pt-7 opacity-0 invisible transition-all duration-1000 group-hover:opacity-100 group-hover:visible">
+      <div className="absolute top-6.25 right-0 z-12 w-108 pt-7 opacity-0 invisible transition-all duration-1000 group-hover:opacity-100 group-hover:visible">
         <div className="w-105 rounded-b-lg border-b-2 border-x-2 bg-white border-main-primary shadow-[0_5px_20px_0px_#00000080] overflow-hidden">
           <div className="grid content-start h-140 px-5 overflow-y-scroll">
             {Array(5)

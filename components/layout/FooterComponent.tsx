@@ -1,9 +1,50 @@
+import Link from "next/link";
 import FacebookIcon from "../icons/FacebookIcon";
 import FooterRectangleLeft from "../icons/FooterRectangleLeft";
 import InstagramIcon from "../icons/InstagramIcon";
 import LinkedinIcon from "../icons/LinkedinIcon";
 import TwitterIcon from "../icons/TwitterIcon";
+import Logo from "./Logo";
 
+const addressItems = [
+  "Sample Address -Sample Address -Sample Address",
+  "Postal Code: 777777777",
+  "Contact Number: 363666636f",
+];
+
+const storeHighlightitems = [
+  "About Us",
+  "Rules and Regulations",
+  " User Privacy",
+];
+const beforePurchasingItems = [
+  "Buying Guide",
+  "Our 7-day guarantee",
+  "Shipping Methods and Costs",
+];
+const afterPurchasingItems = [
+  "Registration Guarantee",
+  "Product Return Policy",
+  " Online Order Tracking",
+];
+const socialMediaItems = [
+  {
+    href: "/",
+    icon: <TwitterIcon />,
+  },
+  {
+    href: "/",
+    icon: <FacebookIcon />,
+  },
+  {
+    href: "/",
+    icon: <LinkedinIcon />,
+  },
+  {
+    href: "/",
+    icon: <InstagramIcon />,
+  },
+];
 const FooterComponent = () => {
   return (
     <div className="relative bg-main-primary mt-8 overflow-hidden pb-26 md:pb-5">
@@ -17,24 +58,21 @@ const FooterComponent = () => {
           <FooterRectangleLeft />
         </div>
       </div>
-      <div className="container grid gap-5 md:flex md:justify-between">
+      <div className="container grid gap-5 md:flex md:justify-start md:gap-10">
         {/* Address Section  */}
         <div className="grid gap-2.5 pt-25.5 md:pt-3.75">
-          <span className="font-bold text-[32px] leading-10.75 text-main-trinity">
-            LOGO
-          </span>
+          <Logo />
           <span className="font-bold text-md leading-[100%] text-white/80">
             Address
           </span>
-          <span className="font-normal text-md leading-[157%] text-white/80">
-            Sample Address -Sample Address -Sample Address
-          </span>
-          <span className="font-normal text-md leading-[157%] text-white/80">
-            Postal Code: 777777777
-          </span>
-          <span className="font-normal text-md leading-[157%] text-white/80">
-            Contact Number: 363666636
-          </span>
+          {addressItems.map((item, i) => (
+            <span
+              key={i}
+              className="font-normal text-md leading-[157%] text-white/80"
+            >
+              {item}
+            </span>
+          ))}
         </div>
         {/* Middle Section  */}
         <div className="grid gap-5 md:pt-25.5">
@@ -43,59 +81,52 @@ const FooterComponent = () => {
               <h3 className="font-bold text-md leading-[100%] text-white-80">
                 Store Highlights
               </h3>
-              <span className="font-normal text-md leading-[100%] text-white-80">
-                About Us
-              </span>
-              <span className="font-normal text-md leading-[100%] text-white-80">
-                Rules and Regulations
-              </span>
-              <span className="font-normal text-md leading-[100%] text-white-80">
-                User Privacy
-              </span>
+              {storeHighlightitems.map((item, i) => (
+                <Link
+                  key={i}
+                  href="/"
+                  className="font-normal text-md leading-[100%] text-white-80"
+                >
+                  {item}
+                </Link>
+              ))}
             </div>
             <div className="flex flex-col gap-5">
               <h3 className="font-bold text-md leading-[100%] text-white-80">
                 Before Purchasing
               </h3>
-              <span className="font-normal text-md leading-[100%] text-white-80">
-                Buying Guide
-              </span>
-              <span className="font-normal text-md leading-[100%] text-white-80">
-                Our 7-day guarantee
-              </span>
-              <span className="font-normal text-md leading-[100%] text-white-80">
-                Shipping Methods and Costs
-              </span>
+              {beforePurchasingItems.map((item, i) => (
+                <Link
+                  key={i}
+                  href="/"
+                  className="font-normal text-md leading-[100%] text-white-80"
+                >
+                  {item}
+                </Link>
+              ))}
             </div>
             <div className="flex flex-col gap-5">
               <h3 className="font-bold text-md leading-[100%] text-white-80">
                 After Purchase
               </h3>
-              <span className="font-normal text-md leading-[100%] text-white-80">
-                Registration Guarantee
-              </span>
-              <span className="font-normal text-md leading-[100%] text-white-80">
-                Product Return Policy
-              </span>
-              <span className="font-normal text-md leading-[100%] text-white-80">
-                Online Order Tracking
-              </span>
+              {afterPurchasingItems.map((item, i) => (
+                <Link
+                  key={i}
+                  href="/"
+                  className="font-normal text-md leading-[100%] text-white-80"
+                >
+                  {item}
+                </Link>
+              ))}
             </div>
           </div>
           {/* Social Media Section */}
           <div className="flex gap-5 items-center justify-center text-text-white">
-            <a href="/" target="_blank">
-              <TwitterIcon />
-            </a>
-            <a href="/" target="_blank">
-              <FacebookIcon />
-            </a>
-            <a href="/" target="_blank">
-              <LinkedinIcon />
-            </a>
-            <a href="/" target="_blank">
-              <InstagramIcon />
-            </a>
+            {socialMediaItems.map((item, i) => (
+              <Link href={item.href} target="_blank">
+                {item.icon}
+              </Link>
+            ))}
           </div>
         </div>
       </div>

@@ -1,46 +1,72 @@
 import Image from "next/image";
 import CpuChargeIcon from "../icons/CpuChargeIcon";
+import { ProductSummaryInterface } from "@/services/types/ProductInterface";
+import Link from "next/link";
 
 interface PropsInterface {
-  showLaptop: boolean;
+  product: ProductSummaryInterface;
 }
-const ProductCard = ({ showLaptop }: PropsInterface) => {
+const ProductCard = ({ product }: PropsInterface) => {
   return (
-    <div
-      className="relative w-full flex flex-col gap-3.75 py-2.5 rounded-lg cursor-pointer 
+    <Link
+      href={`products/${product.slug}`}
+      className="relative w-full min-h-98.25 flex flex-col justify-between gap-3.75 py-2.5 rounded-lg cursor-pointer 
     bg-[linear-gradient(159.53deg,rgba(219,238,246,0.4)_1.09%,rgba(219,238,246,0.3)_99.09%)] backdrop-blur-[10px] group"
     >
       <div className="relative shrink-0 w-full h-50 pt-2.5">
+        {/* TODO: set default image for product im public images  */}
         <Image
           fill
-          src={showLaptop ? "/images/laptop.png" : "/images/image.png"}
-          alt="mobile"
+          src={
+            product.main_image
+              ? product.main_image.file
+              : "/images/productDefaultImage.png"
+          }
+          alt={product.name_en}
           sizes="(max-width: 768px) 50vw, 25vw"
           className="object-contain"
         />
       </div>
-      <h3 className="px-2.5 font-medium text-md leading-[191%] text-text-black">
-        Xiaomi 11T Pro 5G Mobile Phone (256GB Storage, 8GB RAM)
+      <h3 className="px-2.5 font-medium text-md leading-[191%] text-text-black text-nowrap truncate">
+        {product.name_en}
       </h3>
-      {/* Discount Section  */}
-      <div className="flex">
-        <div className="flex items-center justify-center gap-2.5 p-2.5 bg-main-primary text-white">
-          <span className="font-medium text-xs leading-[119%]">20%</span>
-          <span className="font-medium text-xs leading-[119%]">Discount</span>
+      {/* special Section  */}
+
+      {product.is_special === 1 && (
+        <div className="flex">
+          <div className="flex items-center justify-center gap-2.5 p-2.5 bg-main-primary text-white">
+            <span className="font-medium text-xs leading-[119%]">
+              {product.discount_type == "AMOUNT" && "$"}
+              {product.discount_type == "AMOUNT"
+                ? product.discount_in_amount
+                : product.discount_in_percent}
+              {product.discount_type == "PERCENT" && "%"}
+            </span>
+            <span className="font-medium text-xs leading-[119%] text-nowrap truncate">
+              {product.special?.name}
+            </span>
+          </div>
+          {/* TODO: Implement count down  */}
+          <div className="w-full flex items-center justify-end gap-2.5 p-2.5 bg-main-trinity text-white">
+            <span className="font-medium text-xs leading-[119%]">23:10:14</span>
+          </div>
         </div>
-        <div className="w-full flex items-center justify-end gap-2.5 p-2.5 bg-main-trinity text-white">
-          <span className="font-medium text-xs leading-[119%]">23:10:14</span>
-        </div>
-      </div>
+      )}
       {/* Price Section  */}
       <div className="grid gap-5 p-2.5">
-        <span className="font-medium text-sm leading-[68%] tracking-[0.01rem] text-text-black line-through decoration-2 decoration-main-primary">
-          $1000
-        </span>
+        {product.discounted && (
+          <span className="font-medium text-sm leading-[68%] tracking-[0.01rem] text-text-black line-through decoration-2 decoration-main-primary">
+            ${product.price_prettified}
+          </span>
+        )}
         <span className="font-medium text-xl leading-[68%] tracking-[0.01rem] text-gray-700">
-          $800
+          $
+          {product.discounted
+            ? product.discounted_prettified
+            : product.price_prettified}
         </span>
       </div>
+      {/* TODO: Implement product attribites  */}
       <div
         className="absolute top-0 w-full h-full p-5 flex flex-col gap-3.75 opacity-0 rounded-lg transition-all duration-600 group-hover:opacity-100
       group-active:opacity-100 backdrop-blur-[20px] bg-linear-[159.53deg] from-white/40 from-1.09% to-white/30 to-99.09%"
@@ -139,7 +165,7 @@ const ProductCard = ({ showLaptop }: PropsInterface) => {
           </div>
         </div>
       </div>
-    </div>
+    </Link>
   );
 };
 

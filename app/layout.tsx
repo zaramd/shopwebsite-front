@@ -26,7 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="font-jost antialiased min-h-dvh flex flex-col">
         <HeaderComponent />
-        <div>
+        <div className="min-h-[69.9vh]">
         {children}
         </div>
         <FooterComponent />

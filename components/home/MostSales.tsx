@@ -2,8 +2,15 @@ import { EmblaOptionsType } from "embla-carousel";
 import OutlineArrowRightIcon from "../icons/OutlineArrowRightIcon";
 import EmblaCarousel from "../slider/EmblaCarousel";
 import ProductCard from "../cards/ProductCard";
+import { ProductSummaryInterface } from "@/services/types/ProductInterface";
+import Link from "next/link";
 
-const MostSales = () => {
+interface PropsInterface {
+  title: string;
+  products: ProductSummaryInterface[];
+}
+
+const MostSales = ({ products, title }: PropsInterface) => {
   const options: EmblaOptionsType = { dragFree: true, loop: false };
 
   return (
@@ -11,7 +18,7 @@ const MostSales = () => {
       <div className="relative overflow-hidden flex flex-col gap-2.5 pb-3.75 pt-12.5 bg-white rounded-xl px-5">
         <div className="absolute top-0 left-0 translate-y-[-50%] translate-x-[-20%] py-1.25 pt-13 pr-5 pl-15 bg-main-secondary rounded-[40px]">
           <span className="font-medium text-lg leading-[100%] text-white">
-            Best Sellers
+            {title}
           </span>
         </div>
         <div
@@ -35,20 +42,20 @@ const MostSales = () => {
           }}
         />
         {/* Veiw All section */}
-        <button
-          type="button"
+        <Link
+          href="/"
           className="absolute top-0 right-0 flex items-center justify-end gap-2.5"
         >
           <span className="font-medium text-lg leading-[106%] text-white">
             View all
           </span>
           <OutlineArrowRightIcon />
-        </button>
+        </Link>
         <EmblaCarousel options={options}>
-          {Array.from({ length: 50 }, (_, i) => (
-            <div key={i} className="embla__slide">
+          {products.map((product) => (
+            <div key={product.id} className="embla__slide">
               <div className="embla__slide__number">
-                <ProductCard showLaptop={i % 2 == 0} />
+                <ProductCard product={product} />
               </div>
             </div>
           ))}
