@@ -123,7 +123,7 @@ const FooterComponent = () => {
           {/* Social Media Section */}
           <div className="flex gap-5 items-center justify-center text-text-white">
             {socialMediaItems.map((item, i) => (
-              <Link href={item.href} target="_blank">
+              <Link href={item.href} key={i} target="_blank">
                 {item.icon}
               </Link>
             ))}
