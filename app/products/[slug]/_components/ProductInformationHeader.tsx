@@ -9,19 +9,19 @@ const tabs: {
   key: ProductPageTabType;
 }[] = [
   {
-    title: "Full specifications",
+    title: "Full Specifications",
     key: "attributes",
   },
   {
-    title: "Brief introduction",
+    title: "Brief Introduction",
     key: "brief",
   },
   {
-    title: "Product articles",
+    title: "Product Articles",
     key: "articles",
   },
   {
-    title: "Views and comments",
+    title: "Views and Comments",
     key: "comments",
   },
 ];
@@ -40,7 +40,7 @@ const ProductInformationHeader = () => {
             key={i}
             type="button"
             onClick={() => setQuery({ tab: tab.key })}
-            className={`basis-1/9 p-2.5 rounded-sm ${isSelected ? "bg-main-trinity shadow-[inset_1px_1px_2px_0_#233334A8,inset_-1px_-1px_2px_0_#CCFBFF]" : "bg-text-white"}`}
+            className={`basis-1/9 p-2.5 rounded-sm ${isSelected ? "bg-main-trinity shadow-[inset_-1px_1px_2px_0_#233334A8,inset_1px_-1px_2px_0_#CCFBFF]" : "bg-text-white"}`}
           >
             <span
               className={`font-normal text-sm leading-[98%] ${isSelected ? "text-text-white" : "text-text-black"}`}
