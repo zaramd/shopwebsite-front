@@ -1,6 +1,5 @@
 import Link from "next/link";
 import MenuIcon from "../../icons/MenuIcon";
-import ScaleTwo from "../../icons/ScaleTwo";
 import UserIcon from "../../icons/UserIcon";
 import HeaderSearch from "./HeaderSearch";
 import ShoppingCart from "./ShoppingCart";
@@ -15,6 +14,7 @@ import UserFilledIcon from "@/components/icons/UserFilledIcon";
 import NavLink from "./NavLink";
 import { MobileMenueInterface } from "@/services/types";
 import Logo from "../Logo";
+import ScaleTwoIcon from "../../icons/ScaleTwoIcon";
 
 const menuItems = [
   {
@@ -129,7 +129,7 @@ const HeaderComponent = () => {
               {/* Cart And Compare Part  */}
               <div className="flex items-center gap-3.5">
                 <ShoppingCart />
-                <ScaleTwo />
+                <ScaleTwoIcon />
               </div>
               {/* User Account Part */}
               <Link

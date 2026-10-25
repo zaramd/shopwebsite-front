@@ -9,7 +9,7 @@ const ProductGallerys = () => {
   return (
     <>
       <div className="flex flex-col-reverse gap-2.5 justify-center items-center md:flex-row md:justify-between ">
-        <div className="flex gap-2.5 md:flex-col">
+        <div className="flex gap-1.25 md:flex-col">
           {/* selected Image  */}
           <button
             type="button"
@@ -68,12 +68,13 @@ const ProductGallerys = () => {
             </div>
           </button>
         </div>
-        <div className="w-full h-62.5 md:h-full relative">
+        <div className="w-full h-62.5 md:h-fit relative">
           <Image
             src="/images/image1.png"
-            fill
+           width={298}
+           height={355}
             alt="name"
-            className="w-full h-auto object-contain"
+            className="w-full h-auto md:max-h-[355px] object-contain"
           />
         </div>
       </div>
