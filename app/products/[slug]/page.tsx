@@ -6,11 +6,17 @@ import ProductSummaryInformation from "./_components/ProductSummaryInformation";
 import ProductBasket from "./_components/ProductBasket";
 import OutlineShieldTickIcon from "@/components/icons/OutlineShieldTickIcon";
 import ProductInformation from "./_components/ProductInformation";
-import { ProductPageTabType } from "@/services/types/ProductInterface";
+import {
+  CommentFilterType,
+  ProductPageTabType,
+} from "@/services/types/ProductInterface";
 
 interface Props {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ tab?: ProductPageTabType }>;
+  searchParams: Promise<{
+    tab?: ProductPageTabType;
+    filter?: CommentFilterType;
+  }>;
 }
 
 const breadcrumpItems = [
@@ -29,7 +35,9 @@ const breadcrumpItems = [
 ];
 const ProductPage = async ({ params, searchParams }: Props) => {
   const { slug } = await params;
-  const { tab = "attributes" } = await searchParams;
+  const queries = await searchParams;
+  const tab = queries.tab ?? "attributes";
+  const commentFilter = queries.filter ?? "";
 
   return (
     <>
@@ -94,7 +102,11 @@ const ProductPage = async ({ params, searchParams }: Props) => {
       </div>
 
       {/* Main Information */}
-      <ProductInformation tab={tab} />
+      <ProductInformation
+        queries={queries}
+        tab={tab}
+        commentFilter={commentFilter}
+      />
     </>
   );
 };

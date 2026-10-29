@@ -42,3 +42,5 @@ export type ProductPageTabType =
   | "brief"
   | "articles"
   | "comments";
+
+  export type CommentFilterType = "" | "comments" | "questions";
