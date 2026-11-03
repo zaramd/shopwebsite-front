@@ -5,6 +5,7 @@ import OutlineMessageThreeIcon from "@/components/icons/OutlineMessageThreeIcon"
 import CommentFilterInput from "./CommentFilterInput";
 import { CommentFilterType } from "@/services/types/ProductInterface";
 import { SearchParamsType } from "@/services/types";
+import CommentAddBtns from "./CommentAddBtns";
 
 interface PropsInterface {
   commentFilter: CommentFilterType;
@@ -23,20 +24,7 @@ const Comments = ({ commentFilter, queries }: PropsInterface) => {
           </span>
           <CommentFilterInput queries={queries} commentFilter={commentFilter} />
         </div>
-        <div className="flex gap-2.5">
-          <ActionBtn
-            label="Add a Question"
-            icon={<OutlineMessageQuestionIcon />}
-            bg="secondary"
-            pulse={true}
-          />
-          <ActionBtn
-            label="Add a Comment"
-            icon={<OutlineMessageThreeIcon />}
-            bg="secondary"
-            pulse={true}
-          />
-        </div>
+        <CommentAddBtns />
       </div>
     </>
   );

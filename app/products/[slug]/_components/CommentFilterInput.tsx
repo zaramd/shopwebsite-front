@@ -1,5 +1,3 @@
-"use client";
-
 import Dropdown from "@/components/ui/Dropdown";
 import { withQuery } from "@/services/hooks/serverHooks";
 import { SearchParamsType } from "@/services/types";
