@@ -8,7 +8,7 @@ const Articles = () => {
           Product articles and news
         </span>
       </div>
-      <div className="grid grid-cols-4 gap-5 max-h-200 overflow-y-scroll hide-scrollbar">
+      <div className="grid md:grid-cols-4 gap-5 max-h-200 overflow-y-scroll hide-scrollbar">
         {Array.from({ length: 18 }, (_, i) => (
           <ArticleCard key={i} />
         ))}

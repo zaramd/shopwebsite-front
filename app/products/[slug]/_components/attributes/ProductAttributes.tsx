@@ -3,7 +3,7 @@ import SidebarCard from "./SidebarCard";
 
 const ProductAttributes = () => {
   return (
-    <div className="grid grid-cols-3 gap-5 h-170">
+    <div className="grid md:grid-cols-3 gap-5 h-170">
       <div className="h-full col-span-2 flex flex-col gap-2.5 bg-body p-5 rounded-md overflow-y-scroll hide-scrollbar">
         {Array.from({ length: 14 }, (_, i) => (
           <AttributeCard key={i} />

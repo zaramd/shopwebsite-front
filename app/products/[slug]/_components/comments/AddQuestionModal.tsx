@@ -1,10 +1,10 @@
 "use client";
 import BoxModalLayout from "@/components/layout/modal/BoxModalLayout";
 import { Field, Form, Formik } from "formik";
-import { AddQuestionValidation } from "../schema/ValidationSchema";
 import OutlineCopyIcon from "@/components/icons/OutlineCopyIcon";
 import SubmitBtn from "@/components/btn/SubmitBtn";
 import TextareaInput from "@/components/inputs/TextareaInput";
+import { AddQuestionValidation } from "../../schema/ValidationSchema";
 
 interface PropsInterface {
   AddQuestionModalIsOpen: boolean;
@@ -29,7 +29,7 @@ const AddQuestionModal = ({
         onSubmit={(values) => submitQuestion(values)}
       >
         {({ errors, touched }) => (
-          <Form className="grid gap-5 w-[485px]">
+          <Form className="flex flex-col gap-5 md:w-121.25 h-full">
             <div className="grid gap-2.5 p-5 rounded-md bg-body">
               <div className="flex items-center justify-between">
                 <span className="font-normal text-sm leading-4.5 text-text-black">
@@ -52,7 +52,9 @@ const AddQuestionModal = ({
                 }
               />
             </div>
-            <SubmitBtn label="send Question" bg="secondary" />
+            <div className="flex-1 flex items-end">
+              <SubmitBtn label="send Question" bg="secondary" />
+            </div>
           </Form>
         )}
       </Formik>

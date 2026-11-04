@@ -31,7 +31,7 @@ const ProductInformationHeader = () => {
   const selectedTab = searchParams.get("tab");
 
   return (
-    <div className="flex gap-2.5 py-3.75 px-5 rounded-md bg-body">
+    <div className="flex gap-2.5 py-3.75 px-5 rounded-md bg-body overflow-y-scroll hide-scrollbar">
       {tabs.map((tab, i) => {
         const isSelected = selectedTab ? selectedTab === tab.key : i == 0;
 
@@ -43,7 +43,7 @@ const ProductInformationHeader = () => {
             className={`basis-1/9 p-2.5 rounded-sm ${isSelected ? "bg-main-trinity shadow-[inset_-1px_1px_2px_0_#233334A8,inset_1px_-1px_2px_0_#CCFBFF]" : "bg-text-white"}`}
           >
             <span
-              className={`font-normal text-sm leading-[98%] ${isSelected ? "text-text-white" : "text-text-black"}`}
+              className={`font-normal text-sm leading-[98%] text-nowrap ${isSelected ? "text-text-white" : "text-text-black"}`}
             >
               {tab.title}
             </span>

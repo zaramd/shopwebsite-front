@@ -37,6 +37,7 @@ const CommentFilterInput = ({ commentFilter, queries }: PropsInterface) => {
             href={withQuery(queries, {
               filter: item.value,
             })}
+            scroll={false}
           >
             {item.title}
           </Link>

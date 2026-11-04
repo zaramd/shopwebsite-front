@@ -30,7 +30,14 @@ const Dropdown = ({ summary, className = "", children }: PropsInterface) => {
   }, []);
 
   return (
-    <details ref={ref} className={`group relative ${className}`}>
+    <details
+      ref={ref}
+      className={`group relative ${className}`}
+      onClick={(e) => {
+        if ((e.target as HTMLElement).closest("a"))
+          ref.current?.removeAttribute("open");
+      }}
+    >
       <summary
         className="cursor-pointer flex items-center justify-between p-2.5 rounded-md list-none [&::-webkit-details-marker]:hidden bg-text-white
        text-text-black transition-all group-open:text-text-white group-open:bg-main-trinity group-open:rounded-b-none"
@@ -40,7 +47,7 @@ const Dropdown = ({ summary, className = "", children }: PropsInterface) => {
           <ArrowDownIcon />
         </span>
       </summary>
-      <ul className="absolute inset-x-0 top-full opacity-0 transition-all group-open:opacity-100 p-2.5 bg-main-trinity rounded-b-md divide-y-2 divide-text-white">
+      <ul className="absolute z-1 inset-x-0 top-full opacity-0 transition-all group-open:opacity-100 p-2.5 bg-main-trinity rounded-b-md divide-y-2 divide-text-white">
         {children}
       </ul>
     </details>

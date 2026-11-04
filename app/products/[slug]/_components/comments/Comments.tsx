@@ -1,10 +1,7 @@
-import ActionBtn from "@/components/btn/ActionBtn";
 import OutlineFilterIcon from "@/components/icons/OutlineFilterIcon";
-import OutlineMessageQuestionIcon from "@/components/icons/OutlineMessageQuestionIcon";
-import OutlineMessageThreeIcon from "@/components/icons/OutlineMessageThreeIcon";
-import CommentFilterInput from "./CommentFilterInput";
 import { CommentFilterType } from "@/services/types/ProductInterface";
 import { SearchParamsType } from "@/services/types";
+import CommentFilterInput from "./CommentFilterInput";
 import CommentAddBtns from "./CommentAddBtns";
 
 interface PropsInterface {
@@ -14,7 +11,7 @@ interface PropsInterface {
 const Comments = ({ commentFilter, queries }: PropsInterface) => {
   return (
     <>
-      <div className="flex gap-2.5 items-center justify-between py-3.75 px-5 rounded-md bg-body">
+      <div className="grid md:grid-cols-2 gap-5 items-center justify-between py-3.75 px-5 rounded-md bg-body">
         <div className="flex items-center gap-2.5">
           <span className="text-text-black">
             <OutlineFilterIcon />

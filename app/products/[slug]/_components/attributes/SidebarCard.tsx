@@ -1,7 +1,7 @@
+import VideoPlayer from "@/components/VideoPlayer";
 import Image from "next/image";
 import Link from "next/link";
 import { ReactNode } from "react";
-import VideoPlayer from "../../../../components/VideoPlayer";
 
 const SidebarCard = () => {
   const isVideo = Math.random() < 0.5 ? 0 : 1;

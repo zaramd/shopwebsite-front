@@ -3,8 +3,9 @@ import ActionBtn from "@/components/btn/ActionBtn";
 import OutlineMessageQuestionIcon from "@/components/icons/OutlineMessageQuestionIcon";
 import OutlineMessageThreeIcon from "@/components/icons/OutlineMessageThreeIcon";
 import { useState } from "react";
-import AddQuestionModal from "./AddQuestionModal";
 import CommentsApproveModal from "./CommentsApproveModal";
+import AddQuestionModal from "./AddQuestionModal";
+import AddCommentModal from "./AddCommentModal";
 
 const CommentAddBtns = () => {
   const [addQuestionModalIsOpen, setAddQuestionModalIsOpen] = useState(false);
@@ -12,7 +13,7 @@ const CommentAddBtns = () => {
   const [approveModalIsOpen, setApproveModalIsOpen] = useState(false);
 
   return (
-    <div className="flex gap-2.5">
+    <div className="w-full md:w-fit flex flex-col md:flex-row gap-2.5 justify-self-end">
       <ActionBtn
         label="Add a Question"
         icon={<OutlineMessageQuestionIcon />}
@@ -25,6 +26,7 @@ const CommentAddBtns = () => {
         icon={<OutlineMessageThreeIcon />}
         bg="secondary"
         pulse={true}
+        onAction={() => setAddCommentModalIsOpen(true)}
       />
       {/* Modals  */}
       <AddQuestionModal
@@ -32,6 +34,14 @@ const CommentAddBtns = () => {
         onClose={() => setAddQuestionModalIsOpen(false)}
         onSubmited={() => {
           setAddQuestionModalIsOpen(false);
+          setApproveModalIsOpen(true);
+        }}
+      />
+      <AddCommentModal
+        modalIsOpen={addCommentModalIsOpen}
+        onClose={() => setAddCommentModalIsOpen(false)}
+        onSubmited={() => {
+          setAddCommentModalIsOpen(false);
           setApproveModalIsOpen(true);
         }}
       />

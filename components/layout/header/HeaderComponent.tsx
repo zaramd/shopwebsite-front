@@ -91,7 +91,7 @@ const HeaderComponent = () => {
       </div>
 
       {/* Menu in mobile */}
-      <div className="fixed bottom-0 inset-x-0 z-10 w-full bg-white shadow-[0px_-1px_4px_0px_#0000001F] md:hidden">
+      <div className="fixed bottom-0 inset-x-0 z-11 w-full bg-white shadow-[0px_-1px_4px_0px_#0000001F] md:hidden">
         <div className="grid grid-cols-5 ">
           {navLinkItems.map((item, i) => (
             <NavLink key={i} navLinkItem={item} />

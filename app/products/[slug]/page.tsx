@@ -4,12 +4,12 @@ import { Fragment } from "react/jsx-runtime";
 import ProductGallerys from "./_components/ProductGallerys";
 import ProductSummaryInformation from "./_components/ProductSummaryInformation";
 import ProductBasket from "./_components/ProductBasket";
-import OutlineShieldTickIcon from "@/components/icons/OutlineShieldTickIcon";
 import ProductInformation from "./_components/ProductInformation";
 import {
   CommentFilterType,
   ProductPageTabType,
 } from "@/services/types/ProductInterface";
+import Features from "./_components/Features";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -87,19 +87,7 @@ const ProductPage = async ({ params, searchParams }: Props) => {
         <ProductBasket />
       </div>
       {/* Features Section  */}
-      <div className="flex items-center justify-center gap-8 py-4.5 bg-body">
-        {Array.from({ length: 5 }, (_, i) => (
-          <div
-            key={i}
-            className="flex items-center justify-center gap-1 text-text-black"
-          >
-            <OutlineShieldTickIcon />
-            <span className="font-normal text-sm leading-[146%]">
-              Online order tracking
-            </span>
-          </div>
-        ))}
-      </div>
+      <Features />
 
       {/* Main Information */}
       <ProductInformation

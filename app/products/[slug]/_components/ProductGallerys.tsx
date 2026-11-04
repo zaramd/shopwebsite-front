@@ -68,13 +68,13 @@ const ProductGallerys = () => {
             </div>
           </button>
         </div>
-        <div className="w-full h-62.5 md:h-fit relative">
+        <div className="w-full h-62.5 md:h-fit relative flex items-center justify-center">
           <Image
             src="/images/image1.png"
            width={298}
            height={355}
             alt="name"
-            className="w-full h-auto md:max-h-[355px] object-contain"
+            className="w-[200px] md:w-full h-auto md:max-h-[355px] object-contain"
           />
         </div>
       </div>

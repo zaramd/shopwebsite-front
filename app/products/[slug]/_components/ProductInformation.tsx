@@ -3,11 +3,11 @@ import {
   ProductPageTabType,
 } from "@/services/types/ProductInterface";
 import ProductInformationHeader from "./ProductInformationHeader";
-import ProductAttributes from "./ProductAttributes";
+import ProductAttributes from "./attributes/ProductAttributes";
 import Introduction from "./Introduction";
-import Articles from "./Articles";
-import Comments from "./Comments";
 import { SearchParamsType } from "@/services/types";
+import Articles from "./articles/Articles";
+import Comments from "./comments/Comments";
 
 interface PropsInterface {
   tab: ProductPageTabType;

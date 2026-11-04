@@ -1,5 +1,3 @@
-import ActionBtn from "@/components/btn/ActionBtn";
-import AddSquareIcon from "@/components/icons/AddSquareIcon";
 import BlackScaleTwoIcon from "@/components/icons/BlackScaleTwoIcon";
 import NotificationBingIcon from "@/components/icons/NotificationBingIcon";
 import OutlineArchiveTickIcon from "@/components/icons/OutlineArchiveTickIcon";
@@ -7,6 +5,7 @@ import OutlineHeartTickIcon from "@/components/icons/OutlineHeartTickIcon";
 import OutlineMessageTextIcon from "@/components/icons/OutlineMessageTextIcon";
 import OutlineShieldTickIcon from "@/components/icons/OutlineShieldTickIcon";
 import StarIcon from "@/components/icons/StarIcon";
+import CartBtn from "./cartBtn/CartBtn";
 
 const ProductBasket = () => {
   const rate = 3.2;
@@ -108,7 +107,25 @@ const ProductBasket = () => {
           </span>
         </div>
         {/* Add Btn  */}
-        <ActionBtn icon={<AddSquareIcon />} label="Add to cart" />
+        <div className="w-full hidden md:block">
+          <CartBtn />
+        </div>
+        <div className="block md:hidden fixed z-10 bottom-[58px] left-0 bg-white shadow-[0px_-1px_4px_0px_#0000001F] w-full px-5 py-2.5">
+          <div className="flex items-center justify-between">
+            {/* Price Part  */}
+            <div className="grid gap-2.5 items-center justify-end">
+              <span className="font-medium text-sm leading-[68%] text-stroke line-through decoration-2 decoration-main-primary">
+                $10000
+              </span>
+              <span className="font-medium text-xl leading-[68%] tracking-[0.01rem] text-gray-700">
+                $800
+              </span>
+            </div>
+            <div className="w-fit">
+              <CartBtn />
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

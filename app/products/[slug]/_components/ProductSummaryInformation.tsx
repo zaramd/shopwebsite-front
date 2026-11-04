@@ -10,12 +10,12 @@ const ProductSummaryInformation = () => {
       <div className="flex gap-2.5 w-full rounded-normal bg-white overflow-hidden">
         <div className="flex gap-1.5 items-center justify-center p-2.5 bg-main-trinity text-text-white">
           <OutlineColorsSquare />
-          <span className="font-medium text-sm leading-[102%]">
+          <span className="font-medium text-sm leading-[102%] text-nowrap">
             choose color:
           </span>
         </div>
         {/* Colors Section  */}
-        <div className="flex gap-2.5 items-center">
+        <div className="flex gap-2.5 items-center flex-wrap py-1.5">
           <button className="relative w-8.5 h-8.5 rounded-[10px] border-2 border-main-secondary overflow-hidden">
             <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-text-white">
               <TickIcon />
