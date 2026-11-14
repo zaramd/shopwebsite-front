@@ -1,7 +1,7 @@
 import Categories from "@/components/home/Categories";
 import Features from "@/components/home/Features";
 import HomeSlider from "@/components/home/homeSlider/HomeSlider";
-import MostSales from "@/components/home/MostSales";
+import ProductSlider from "@/components/home/ProductSlider";
 import SpecialSales from "@/components/home/specialSales/SpecialSales";
 import { getHomeApi } from "@/services/api/home/HomeApi";
 import { Fragment } from "react";
@@ -26,10 +26,10 @@ export default async function Home() {
               <Categories categories={homeItem.data.categories} />
             )}
           {homeItem.type == "MOST_SOLD" && homeItem.data.length && (
-            <MostSales title=" Best Sellers" products={homeItem.data} />
+            <ProductSlider title=" Best Sellers" products={homeItem.data} />
           )}
           {homeItem.type == "MOST_VIEWED" && (
-            <MostSales title="Most Viewed" products={homeItem.data} />
+            <ProductSlider title="Most Viewed" products={homeItem.data} />
           )}
 
           {/* TODO: Implement FILTER_GROUP  */}

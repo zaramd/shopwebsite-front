@@ -8,14 +8,21 @@ import Link from "next/link";
 interface PropsInterface {
   title: string;
   products: ProductSummaryInterface[];
+  bg?: string;
 }
 
-const MostSales = ({ products, title }: PropsInterface) => {
+const ProductSlider = ({
+  products,
+  title,
+  bg = "bg-white",
+}: PropsInterface) => {
   const options: EmblaOptionsType = { dragFree: true, loop: false };
 
   return (
     <div className="container">
-      <div className="relative overflow-hidden flex flex-col gap-2.5 pb-3.75 pt-12.5 bg-white rounded-xl px-5">
+      <div
+        className={`relative w-full overflow-hidden flex gap-2.5 pb-3.75 pt-12.5 rounded-xl px-5 ${bg}`}
+      >
         <div className="absolute top-0 left-0 translate-y-[-50%] translate-x-[-20%] py-1.25 pt-13 pr-5 pl-15 bg-main-secondary rounded-[40px]">
           <span className="font-medium text-lg leading-[100%] text-white">
             {title}
@@ -44,25 +51,31 @@ const MostSales = ({ products, title }: PropsInterface) => {
         {/* Veiw All section */}
         <Link
           href="/"
-          className="absolute top-0 right-0 flex items-center justify-end gap-2.5"
+          className="absolute top-0 right-0 flex items-center justify-end gap-2.5 p-2.5 text-white"
         >
-          <span className="font-medium text-lg leading-[106%] text-white">
-            View all
-          </span>
+          <span className="font-medium text-lg leading-[106%]">View all</span>
           <OutlineArrowRightIcon />
         </Link>
-        <EmblaCarousel options={options}>
-          {products.map((product) => (
-            <div key={product.id} className="embla__slide">
-              <div className="embla__slide__number">
-                <ProductCard product={product} />
+        {!!products.length ? (
+          <EmblaCarousel options={options} showNexPrevBtn={!!products.length}>
+            {products.map((product) => (
+              <div key={product.id} className="embla__slide">
+                <div className="embla__slide__number">
+                  <ProductCard product={product} />
+                </div>
               </div>
+            ))}
+          </EmblaCarousel>
+        ) : (
+          <div className="w-full">
+            <div className="min-h-[20vh] flex items-center justify-center">
+              <span> No Product Founded!</span>
             </div>
-          ))}
-        </EmblaCarousel>
+          </div>
+        )}
       </div>
     </div>
   );
 };
 
-export default MostSales;
+export default ProductSlider;

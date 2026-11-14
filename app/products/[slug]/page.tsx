@@ -10,12 +10,15 @@ import {
   ProductPageTabType,
 } from "@/services/types/ProductInterface";
 import Features from "./_components/Features";
+import ProductSlider from "@/components/home/ProductSlider";
+import AddAnswerModal from "./_components/comments/AddAnswerModal";
 
 interface Props {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{
     tab?: ProductPageTabType;
     filter?: CommentFilterType;
+    question?: string;
   }>;
 }
 
@@ -38,6 +41,7 @@ const ProductPage = async ({ params, searchParams }: Props) => {
   const queries = await searchParams;
   const tab = queries.tab ?? "attributes";
   const commentFilter = queries.filter ?? "";
+  const selectedQuestion = queries.question;
 
   return (
     <>
@@ -49,7 +53,7 @@ const ProductPage = async ({ params, searchParams }: Props) => {
         </div>
       </div>
       {/* Breadcrump Section */}
-      <div className="flex gap-0.5 items-center px-2 md:px-5 overflow-x-scroll hide-scrollbar">
+      <div className="flex gap-0.5 items-center px-2 md:px-5 overflow-x-scroll hide-scrollbar motion-safe:scroll-smooth">
         {breadcrumpItems.map((item, i) => {
           const isLast = breadcrumpItems.length - 1 == i;
           return (
@@ -95,6 +99,8 @@ const ProductPage = async ({ params, searchParams }: Props) => {
         tab={tab}
         commentFilter={commentFilter}
       />
+      <ProductSlider title="Related products" products={[]} bg="bg-body" />
+      {selectedQuestion && <AddAnswerModal selectedQuestionId={selectedQuestion} />}
     </>
   );
 };

@@ -1,13 +1,22 @@
+"use client";
 import ActionBtn from "@/components/btn/ActionBtn";
 import NavigateBtn from "@/components/btn/NavigateBtn";
 import AddSquareIcon from "@/components/icons/AddSquareIcon";
 import BagIcon from "@/components/icons/BagIcon";
 import OutlineMinusSquare from "@/components/icons/OutlineMinusSquare";
+import TrashIcon from "@/components/icons/TrashIcon";
+import { useState } from "react";
 
 const CartBtn = () => {
-  const hasProductInCart = Math.random() > 0.5 ? 1 : 0;
-  if (hasProductInCart)
-    return <ActionBtn label="Add to cart" icon={<AddSquareIcon />} />;
+  const [productCount, setProdductCount] = useState(0);
+  if (productCount == 0)
+    return (
+      <ActionBtn
+        onAction={() => setProdductCount(1)}
+        label="Add to cart"
+        icon={<AddSquareIcon />}
+      />
+    );
   else
     return (
       <div className="flex items-centr justify-between">
@@ -15,15 +24,17 @@ const CartBtn = () => {
           <NavigateBtn href="/cart" label="View Cart" icon={<BagIcon />} />
         </div>
         <div className="flex items-center justify-between gap-5 py-2 px-2.25 rounded-lg bg-body md:bg-white">
-          <button className="text-main-trinity">
-            <OutlineMinusSquare />
-          </button>
-          {/* TODO: when es 1 ist  */}
-          {/* <button className="text-red">
-                <TrashIcon />
-              </button> */}
+          {productCount == 1 ? (
+            <button onClick={() => setProdductCount(0)} className="text-red">
+              <TrashIcon />
+            </button>
+          ) : (
+            <button className="text-main-trinity">
+              <OutlineMinusSquare />
+            </button>
+          )}
           <span className="font-extrabold text-[22px] leading-[170%] tracking-widest">
-            2
+            {productCount}
           </span>
           <button
             disabled={true}

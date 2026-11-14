@@ -2,7 +2,7 @@ import OutlineShieldTickIcon from "@/components/icons/OutlineShieldTickIcon";
 
 const Features = () => {
   return (
-    <div className="flex items-center justify-start md:justify-center gap-8 py-4.5 bg-body overflow-y-scroll hide-scrollbar">
+    <div className="flex items-center justify-start md:justify-center gap-8 py-4.5 bg-body overflow-y-scroll hide-scrollbar motion-safe:scroll-smooth">
       {Array.from({ length: 5 }, (_, i) => (
         <div
           key={i}

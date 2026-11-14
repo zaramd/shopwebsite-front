@@ -41,3 +41,5 @@ export type BackBoolean = 0 | 1;
 type MediaType = "MAIN" | "ICON";
 
 export type SearchParamsType = Record<string, string | string[] | undefined>;
+
+export type recomendType = "recomended" | "not" | "not_sure";

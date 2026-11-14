@@ -11,7 +11,7 @@ interface PropsInterface {
 const BoxModalLayout = ({ isOpen, onClose, children }: PropsInterface) => {
   return (
     <ModalLayout isOpen={isOpen} onClose={onClose}>
-      <div className="relative w-screen md:w-fit md:h-fit bg-white rounded-md p-5 pt-25 md:pt-15 overflow-hidden">
+      <div className="relative w-screen lg:w-fit lg:h-fit bg-white rounded-md p-2.5 md:p-5 pt-25 md:pt-15 overflow-hidden">
         <button
           type="button"
           onClick={onClose}

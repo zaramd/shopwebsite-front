@@ -29,7 +29,7 @@ const AddQuestionModal = ({
         onSubmit={(values) => submitQuestion(values)}
       >
         {({ errors, touched }) => (
-          <Form className="flex flex-col gap-5 md:w-121.25 h-full">
+          <Form className="flex flex-col gap-5 lg:w-121.25 h-full">
             <div className="grid gap-2.5 p-5 rounded-md bg-body">
               <div className="flex items-center justify-between">
                 <span className="font-normal text-sm leading-4.5 text-text-black">

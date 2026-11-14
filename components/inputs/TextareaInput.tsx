@@ -1,16 +1,18 @@
-import { Field } from "formik";
+import { Field, useField } from "formik";
 
 interface PropsInterface {
   name: string;
   placeHolder: string;
-  error?: string;
 }
-const TextareaInput = ({ name, placeHolder, error }: PropsInterface) => {
+const TextareaInput = ({ name, placeHolder }: PropsInterface) => {
+  const [, meta] = useField(name);
+  const error = meta.error;
+
   return (
     <div className="w-full">
       <Field
         name={name}
-        className="w-full bg-white rounded-lg p-2.5 border border-stroke"
+        className="w-full bg-white rounded-lg p-2.5 border border-stroke outline-0"
         as="textarea"
         col={10}
         rows={10}

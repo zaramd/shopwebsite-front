@@ -3,9 +3,7 @@ import "./globals.css";
 import HeaderComponent from "@/components/layout/header/HeaderComponent";
 import FooterComponent from "@/components/layout/FooterComponent";
 import type { Viewport } from "next";
-import {jost , audioWide} from "@/config/fonts"
-
-
+import { jost, audioWide } from "@/config/fonts";
 
 export const metadata: Metadata = {
   title: "shop",
@@ -22,12 +20,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${audioWide.variable} ${jost.variable} h-full antialiased`}
+      className={`${audioWide.variable} ${jost.variable} h-full antialiased motion-safe:scroll-smooth`}
     >
       <body className="font-jost antialiased min-h-dvh flex flex-col">
         <HeaderComponent />
-        <div className="min-h-[69.9vh]">
-        {children}
+        <div className="min-h-[69.9vh] overflow-y-auto motion-safe:scroll-smooth">
+          {children}
         </div>
         <FooterComponent />
       </body>
