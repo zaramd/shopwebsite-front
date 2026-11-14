@@ -2,10 +2,14 @@ import EmblaCarousel from "@/components/slider/EmblaCarousel";
 import ProductCard from "../../cards/ProductCard";
 import OutlineArrowRightIcon from "../../icons/OutlineArrowRightIcon";
 import { EmblaOptionsType } from "embla-carousel";
+import { ProductSummaryInterface } from "@/services/types/ProductInterface";
 
+interface PropsInterface {
+  products: ProductSummaryInterface[];
+}
 const options: EmblaOptionsType = { dragFree: true, loop: false };
 
-const SpecialSales = () => {
+const SpecialSales = ({ products }: PropsInterface) => {
   return (
     <div className="relative w-full bg-main-primary py-8 overflow-hidden">
       <div
@@ -28,10 +32,7 @@ const SpecialSales = () => {
           maskPosition: "top",
         }}
       />
-      <div
-        className="absolute z-12 top-0 left-[13%] xl:left-[20%] w-[30%] h-40 pointer-events-none hidden md:block pt-2"
-     
-      >
+      <div className="absolute z-12 top-0 left-[13%] xl:left-[20%] w-[30%] h-40 pointer-events-none hidden md:block pt-2">
         <span className="font-bold text-md lg:text-3xl leading-[120%] text-white ">
           Daily Discounts
         </span>
@@ -59,10 +60,10 @@ const SpecialSales = () => {
             <OutlineArrowRightIcon />
           </button>
           <EmblaCarousel options={options}>
-            {Array.from({ length: 50 }, (_, i) => (
-              <div key={i} className="embla__slide">
+            {products.map((product) => (
+              <div key={product.id} className="embla__slide">
                 <div className="embla__slide__number">
-                  <ProductCard showLaptop={i % 2 == 0} />
+                  <ProductCard product={product} />
                 </div>
               </div>
             ))}

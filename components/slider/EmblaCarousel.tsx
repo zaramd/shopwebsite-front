@@ -11,8 +11,13 @@ import usePrevNextButtons, {
 interface PropsInterface {
   children: ReactNode;
   options?: EmblaOptionsType;
+  showNexPrevBtn?: boolean;
 }
-const EmblaCarousel = ({ children, options }: PropsInterface) => {
+const EmblaCarousel = ({
+  children,
+  options,
+  showNexPrevBtn = false,
+}: PropsInterface) => {
   const [emblaRef, emblaApi] = useEmblaCarousel(options);
 
   const {
@@ -28,12 +33,22 @@ const EmblaCarousel = ({ children, options }: PropsInterface) => {
         <div className="embla__container">{children}</div>
       </div>
 
-      <div className="absolute top-1/2 left-0 z-10 -translate-y-1/2 -translate-x-1/2">
-        <PrevButton onClick={onPrevButtonClick} disabled={prevBtnDisabled} />
-      </div>
-      <div className="absolute top-1/2 right-0 z-10 -translate-y-1/2 translate-x-1/2">
-        <NextButton onClick={onNextButtonClick} disabled={nextBtnDisabled} />
-      </div>
+      {showNexPrevBtn && (
+        <>
+          <div className="absolute top-1/2 left-0 z-10 -translate-y-1/2 -translate-x-1/2">
+            <PrevButton
+              onClick={onPrevButtonClick}
+              disabled={prevBtnDisabled}
+            />
+          </div>
+          <div className="absolute top-1/2 right-0 z-10 -translate-y-1/2 translate-x-1/2">
+            <NextButton
+              onClick={onNextButtonClick}
+              disabled={nextBtnDisabled}
+            />
+          </div>
+        </>
+      )}
     </div>
   );
 };

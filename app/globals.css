@@ -28,6 +28,10 @@
   --color-red: #ff3737;
   --color-gray: #f2f2f2;
   --color-alert-red: #d62027;
+  --color-gold: #ffd600;
+  --color-hr-gray: #d6dde0;
+  --color-green: #0c971a;
+  --color-text-gray: #454648;
   --text-md: "16px";
   --radius-normal: 3px;
   --shadow-inner-soft: inset 0 0 3px 1px #00000047;
@@ -99,4 +103,20 @@ button {
 }
 .hide-scrollbar ::-webkit-scrollbar {
   display: none; /* older Chrome/Safari */
+}
+
+details {
+  interpolate-size: allow-keywords;
+}
+
+details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 0.3s ease,
+    content-visibility 0.3s allow-discrete;
+}
+
+details[open]::details-content {
+  block-size: auto;
 }

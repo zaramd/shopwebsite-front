@@ -1,4 +1,4 @@
-const ScaleTwo = () => {
+const ScaleTwoIcon = () => {
   return (
     <svg
       width="30"
@@ -95,4 +95,4 @@ const ScaleTwo = () => {
   );
 };
 
-export default ScaleTwo;
+export default ScaleTwoIcon;
