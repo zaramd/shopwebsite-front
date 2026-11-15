@@ -7,13 +7,17 @@ import ProductBasket from "./_components/ProductBasket";
 import ProductInformation from "./_components/ProductInformation";
 import {
   CommentFilterType,
+  ProductInterface,
+  ProductItemInterface,
   ProductPageTabType,
 } from "@/services/types/ProductInterface";
 import Features from "./_components/Features";
 import ProductSlider from "@/components/home/ProductSlider";
 import AddAnswerModal from "./_components/comments/AddAnswerModal";
+import { getProductApi } from "@/services/api/product/ProductApi";
+import CountDown from "@/components/CountDown";
 
-interface Props {
+interface PropsInterface {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{
     tab?: ProductPageTabType;
@@ -22,49 +26,48 @@ interface Props {
   }>;
 }
 
-const breadcrumpItems = [
-  {
-    href: "/",
-    title: "Online Store",
-  },
-  {
-    href: "/",
-    title: "Xiaomi mobile phone",
-  },
-  {
-    href: "/",
-    title: "Xiaomi 11t pro 5g mobile phone 256 RAM 8",
-  },
-];
-const ProductPage = async ({ params, searchParams }: Props) => {
+const ProductPage = async ({ params, searchParams }: PropsInterface) => {
   const { slug } = await params;
   const queries = await searchParams;
   const tab = queries.tab ?? "attributes";
   const commentFilter = queries.filter ?? "";
   const selectedQuestion = queries.question;
 
+  const product: ProductInterface = await getProductApi(slug);
+  const mainItem: ProductItemInterface | undefined = product?.items.find(
+    (item) => item.is_main,
+  );
+  const breadcrumbItems = product?.bread_crumb ?? [];
+
   return (
     <>
       {/* Special Section */}
-      <div className="flex justify-center px-2 md:px-5 md:justify-between">
-        <div className="flex items-center justify-center gap-2.5 p-5 rounded-b-[10px] bg-main-trinity font-medium text-lg leading-[49%] text-text-white">
-          <span>Special sale</span>
-          <span>23:10:14</span>
+      {mainItem?.special_info.to_expire_in_timestamp && (
+        <div className="flex justify-center px-2 md:px-5 md:justify-between">
+          <div className="flex items-center justify-center gap-2.5 p-5 rounded-b-[10px] bg-main-trinity text-text-white">
+            <span className="font-medium text-lg leading-[49%]">
+              Special sale
+            </span>
+            <CountDown
+              className="font-medium text-md leading-[79%] tracking-[0.01em]"
+              targetDate={mainItem?.special_info.to_expire_in_timestamp * 1000}
+            />
+          </div>
         </div>
-      </div>
+      )}
       {/* Breadcrump Section */}
       <div className="flex gap-0.5 items-center px-2 md:px-5 overflow-x-scroll hide-scrollbar motion-safe:scroll-smooth">
-        {breadcrumpItems.map((item, i) => {
-          const isLast = breadcrumpItems.length - 1 == i;
+        {breadcrumbItems.map((item, i) => {
+          const isLast = breadcrumbItems.length - 1 == i;
           return (
             <Fragment key={i}>
               {!isLast ? (
                 <div className="flex items-center justify-center gap-0.5">
                   <Link
-                    href={item.href}
+                    href={item.link}
                     className="font-normal text-sm leading-[110%] text-text-black text-nowrap"
                   >
-                    {item.title}
+                    {item.name}
                   </Link>
                   <span className="hidden md:block">
                     <OutlineArrowRightIcon />
@@ -73,7 +76,7 @@ const ProductPage = async ({ params, searchParams }: Props) => {
                 </div>
               ) : (
                 <span className="font-medium text-sm leading-[102%] text-main-trinity text-nowrap">
-                  {item.title}
+                  {item.name}
                 </span>
               )}
             </Fragment>
@@ -100,7 +103,9 @@ const ProductPage = async ({ params, searchParams }: Props) => {
         commentFilter={commentFilter}
       />
       <ProductSlider title="Related products" products={[]} bg="bg-body" />
-      {selectedQuestion && <AddAnswerModal selectedQuestionId={selectedQuestion} />}
+      {selectedQuestion && (
+        <AddAnswerModal selectedQuestionId={selectedQuestion} />
+      )}
     </>
   );
 };

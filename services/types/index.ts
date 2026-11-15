@@ -32,6 +32,7 @@ export interface OriginalMediaInterface {
 
 export interface MediaInterface {
   id: number;
+  name:string;
   file: string;
   mime_type: string;
 }

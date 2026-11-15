@@ -2,6 +2,7 @@ import Image from "next/image";
 import CpuChargeIcon from "../icons/CpuChargeIcon";
 import { ProductSummaryInterface } from "@/services/types/ProductInterface";
 import Link from "next/link";
+import CountDown from "../CountDown";
 
 interface PropsInterface {
   product: ProductSummaryInterface;
@@ -48,7 +49,12 @@ const ProductCard = ({ product }: PropsInterface) => {
           </div>
           {/* TODO: Implement count down  */}
           <div className="w-full flex items-center justify-end gap-2.5 p-2.5 bg-main-trinity text-white">
-            <span className="font-medium text-xs leading-[119%]">23:10:14</span>
+            {product.special?.to_expire_in_timestamp && (
+              <CountDown
+                className="font-medium text-xs leading-[119%]"
+                targetDate={product.special?.to_expire_in_timestamp * 1000}
+              />
+            )}
           </div>
         </div>
       )}
