@@ -54,7 +54,7 @@ export type breadCrumbTyp = {
 interface ColorInterface {
   id: number;
   name_en: string;
-  madeia: { icon: MediaInterface };
+  media: { icon: MediaInterface };
 }
 interface GuaranteeInterface {
   id: number;

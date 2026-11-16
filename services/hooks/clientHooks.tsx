@@ -1,10 +1,6 @@
-"use client";
+"client-only";
 
-import {
-  usePathname,
-  useRouter,
-  useSearchParams,
-} from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 export function useQueryUpdate() {
   const router = useRouter();

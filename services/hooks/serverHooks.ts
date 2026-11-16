@@ -1,3 +1,5 @@
+import "server-only";
+
 export function withQuery(
   current: Record<string, string | string[] | undefined>,
   updates: Record<string, string | number | string[] | null>,

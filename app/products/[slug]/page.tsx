@@ -23,6 +23,7 @@ interface PropsInterface {
     tab?: ProductPageTabType;
     filter?: CommentFilterType;
     question?: string;
+    color?: string;
   }>;
 }
 
@@ -32,12 +33,18 @@ const ProductPage = async ({ params, searchParams }: PropsInterface) => {
   const tab = queries.tab ?? "attributes";
   const commentFilter = queries.filter ?? "";
   const selectedQuestion = queries.question;
-
   const product: ProductInterface = await getProductApi(slug);
-  const mainItem: ProductItemInterface | undefined = product?.items.find(
+  const productItems = product?.items ?? [];
+  const mainItem: ProductItemInterface | undefined = productItems.find(
     (item) => item.is_main,
   );
+  const selectedItem = queries.color
+    ? productItems.find((item) => String(item.id) == queries.color)
+    : mainItem;
+  const selectedItemImage = selectedItem?.media.main;
   const breadcrumbItems = product?.bread_crumb ?? [];
+  const attributes = product?.attributes ?? [];
+  const mainAttributes = attributes.filter((attr) => attr.is_main);
 
   return (
     <>
@@ -89,8 +96,20 @@ const ProductPage = async ({ params, searchParams }: PropsInterface) => {
       </div>
       {/* Product image Section  */}
       <div className="grid gap-5 px-2 md:px-5 md:grid-cols-3">
-        <ProductGallerys />
-        <ProductSummaryInformation />
+        <ProductGallerys
+          selectedImage={selectedItemImage}
+          productItems={productItems}
+          mainItem={mainItem}
+          gallery={product?.media.gallery ?? []}
+          ProductName={product.name_en}
+        />
+        <ProductSummaryInformation
+          selectedItem={selectedItem}
+          productItems={productItems}
+          ProductName={product.name_en}
+          queries={queries}
+          mainAttributes={mainAttributes}
+        />
         <ProductBasket />
       </div>
       {/* Features Section  */}

@@ -1,9 +1,29 @@
-import CpuChargeIcon from "@/components/icons/CpuChargeIcon";
 import OutlineColorsSquare from "@/components/icons/OutlineColorsSquare";
 import TickIcon from "@/components/icons/TickIcon";
+import { getAttributeValue } from "@/services/helpers";
+import { withQuery } from "@/services/hooks/serverHooks";
+import { SearchParamsType } from "@/services/types";
+import {
+  ProductAttributeInterface,
+  ProductItemInterface,
+} from "@/services/types/ProductInterface";
 import Image from "next/image";
+import Link from "next/link";
 
-const ProductSummaryInformation = () => {
+interface PropsInterface {
+  selectedItem?: ProductItemInterface;
+  productItems: ProductItemInterface[] | [];
+  ProductName: string;
+  queries: SearchParamsType;
+  mainAttributes: ProductAttributeInterface[] | [];
+}
+const ProductSummaryInformation = ({
+  selectedItem,
+  productItems,
+  ProductName,
+  queries,
+  mainAttributes,
+}: PropsInterface) => {
   return (
     <div className="flex flex-col gap-2.5 p-2.5 rounded-md bg-body">
       {/* choose Color Section  */}
@@ -16,40 +36,55 @@ const ProductSummaryInformation = () => {
         </div>
         {/* Colors Section  */}
         <div className="flex gap-2.5 items-center flex-wrap py-1.5">
-          <button className="relative w-8.5 h-8.5 rounded-[10px] border-2 border-main-secondary overflow-hidden">
-            <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-text-white">
-              <TickIcon />
-            </span>
-            <Image src="/images/image1.png" width={34} height={34} alt="alt" />
-          </button>
-          {Array.from({ length: 4 }, (_, i) => (
-            <button
-              type="button"
-              key={i}
-              className="w-8.5 h-8.5 rounded-[10px] border-2 border-body overflow-hidden"
+          {productItems.map((item) => (
+            <Link
+              key={item.id}
+              href={withQuery(queries, { color: item.id })}
+              scroll={false}
+              className={`relative w-8.5 h-8.5 rounded-[10px] border-2 overflow-hidden
+                 ${item.id == selectedItem?.id ? "border-main-secondary" : " border-body "}`}
             >
+              {item.id == selectedItem?.id && (
+                <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-text-white">
+                  <TickIcon />
+                </span>
+              )}
               <Image
-                src="/images/image1.png"
+                src={item.color.media.icon.file}
                 width={34}
                 height={34}
-                alt="alt"
+                alt={`${ProductName} ${item.color.media.icon.name}`}
+                className="w-full h-auto object-contain"
               />
-            </button>
+            </Link>
           ))}
         </div>
       </div>
       {/* Attribute Section  */}
       <div className="flex-1 rounded-normal p-2.5 bg-white">
         <div className="grid gap-2.5">
-          {Array.from({ length: 7 }, (_, i) => (
-            <div key={i} className="flex items-center justify-start gap-2.5">
+          {mainAttributes.map((attr) => (
+            <div
+              key={attr.id}
+              className="flex items-center justify-start gap-2.5"
+            >
               <div className="flex items-center justify-center gap-2.5">
-                <CpuChargeIcon />
+                <div className="relative w-6 h-6 rounded-[10px] border-2 overflow-hidden">
+                  <Image
+                    src={attr.attribute.media.icon.file}
+                    width={24}
+                    height={24}
+                    alt={`${ProductName} ${attr.attribute.name}`}
+                    className="w-full h-auto object-contain"
+                  />
+                </div>
                 <span className="font-medium text-sm leading-[178%] tracking-[-0.01em]">
-                  CPU:
+                  {attr.attribute.name}:
                 </span>
               </div>
-              <span className="font-normal text-sm leading-[98%]">Qualcomm Snapdragon 888</span>
+              <span className="font-normal text-sm leading-[98%]">
+                {getAttributeValue(attr)}
+              </span>
             </div>
           ))}
         </div>
