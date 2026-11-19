@@ -48,7 +48,7 @@ const ProductGallerys = ({
                   setSelectedFile(item);
                   if (isLast) openModal();
                 }}
-                key={item.id}
+                key={i}
                 type="button"
                 className={`relative w-21.25 h-21.25 rounded-[10px] p-1.5 border-2  
                 ${item.id === selectedFile?.id ? "border-main-secondary" : "border-body"}`}
@@ -117,9 +117,9 @@ const ProductGallerys = ({
             </div>
             <div className="w-full overflow-x-scroll hide-scrollbar">
               <div className="flex gap-2.5 items-center justify-start  md:justify-center">
-                {mediaItems.map((item) => (
+                {mediaItems.map((item, i) => (
                   <button
-                    key={item.id}
+                    key={i}
                     type="button"
                     onClick={() => setSelectedFile(item)}
                     className={`w-28 h-28 shrink-0 rounded-[10px] p-1.5 border-2 ${item.id === selectedFile?.id ? " border-main-secondary" : "border-body"}`}

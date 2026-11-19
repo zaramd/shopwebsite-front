@@ -5,10 +5,11 @@ import ProductCard from "../cards/ProductCard";
 import { ProductSummaryInterface } from "@/services/types/ProductInterface";
 import Link from "next/link";
 
+type bgType = "bg-white" | "bg-body";
 interface PropsInterface {
   title: string;
   products: ProductSummaryInterface[];
-  bg?: string;
+  bg?: bgType;
 }
 
 const ProductSlider = ({
@@ -61,7 +62,7 @@ const ProductSlider = ({
             {products.map((product) => (
               <div key={product.id} className="embla__slide">
                 <div className="embla__slide__number">
-                  <ProductCard product={product} />
+                  <ProductCard product={product} bg={bg} />
                 </div>
               </div>
             ))}

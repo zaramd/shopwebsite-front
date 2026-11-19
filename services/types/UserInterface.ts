@@ -1,3 +1,5 @@
+import { MediaInterface } from ".";
+
 export interface UserInterface {
   id: number;
   name: string;
@@ -5,4 +7,12 @@ export interface UserInterface {
 }
 export interface AuthInterface {
   data: { token: string } & UserInterface;
+}
+
+export interface UserSummaryInterface {
+  id: number;
+  full_name: string;
+  media: {
+    avatar: MediaInterface;
+  };
 }

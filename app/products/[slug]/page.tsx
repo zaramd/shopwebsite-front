@@ -16,6 +16,8 @@ import ProductSlider from "@/components/home/ProductSlider";
 import AddAnswerModal from "./_components/comments/AddAnswerModal";
 import { getProductApi } from "@/services/api/product/ProductApi";
 import CountDown from "@/components/CountDown";
+import { Suspense } from "react";
+import Relatives from "./_components/Relatives";
 
 interface PropsInterface {
   params: Promise<{ slug: string }>;
@@ -31,9 +33,10 @@ const ProductPage = async ({ params, searchParams }: PropsInterface) => {
   const { slug } = await params;
   const queries = await searchParams;
   const tab = queries.tab ?? "attributes";
-  const commentFilter = queries.filter ?? "";
+  const commentFilter = queries.filter ?? "comments";
   const selectedQuestion = queries.question;
   const product: ProductInterface = await getProductApi(slug);
+  const productId = product.id;
   const productItems = product?.items ?? [];
   const mainItem: ProductItemInterface | undefined = productItems.find(
     (item) => item.is_main,
@@ -45,23 +48,25 @@ const ProductPage = async ({ params, searchParams }: PropsInterface) => {
   const breadcrumbItems = product?.bread_crumb ?? [];
   const attributes = product?.attributes ?? [];
   const mainAttributes = attributes.filter((attr) => attr.is_main);
-
+  console.log("product id", product.id);
   return (
     <>
       {/* Special Section */}
-      {mainItem?.special_info.to_expire_in_timestamp && (
-        <div className="flex justify-center px-2 md:px-5 md:justify-between">
+      <div className="flex justify-center min-w-3 min-h-13.5 px-2 md:px-5 md:justify-between">
+        {selectedItem?.special_info?.to_expire_in_timestamp && (
           <div className="flex items-center justify-center gap-2.5 p-5 rounded-b-[10px] bg-main-trinity text-text-white">
             <span className="font-medium text-lg leading-[49%]">
               Special sale
             </span>
             <CountDown
               className="font-medium text-md leading-[79%] tracking-[0.01em]"
-              targetDate={mainItem?.special_info.to_expire_in_timestamp * 1000}
+              targetDate={
+                selectedItem?.special_info.to_expire_in_timestamp * 1000
+              }
             />
           </div>
-        </div>
-      )}
+        )}
+      </div>
       {/* Breadcrump Section */}
       <div className="flex gap-0.5 items-center px-2 md:px-5 overflow-x-scroll hide-scrollbar motion-safe:scroll-smooth">
         {breadcrumbItems.map((item, i) => {
@@ -110,18 +115,23 @@ const ProductPage = async ({ params, searchParams }: PropsInterface) => {
           queries={queries}
           mainAttributes={mainAttributes}
         />
-        <ProductBasket />
+        <ProductBasket product={product} selectedItem={selectedItem} />
       </div>
       {/* Features Section  */}
-      <Features />
-
+      <Features features={product.features} ProductName={product.name_en} />
       {/* Main Information */}
       <ProductInformation
         queries={queries}
         tab={tab}
         commentFilter={commentFilter}
+        product={product}
       />
-      <ProductSlider title="Related products" products={[]} bg="bg-body" />
+      {/* TODO: add loading for fallback in suspence */}
+      {productId && (
+        <Suspense fallback={<div>loading...</div>}>
+          <Relatives productId={productId} />
+        </Suspense>
+      )}
       {selectedQuestion && (
         <AddAnswerModal selectedQuestionId={selectedQuestion} />
       )}

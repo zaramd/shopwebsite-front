@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  allowedDevOrigins: ["192.168.104.254"],
+  allowedDevOrigins: ["192.168.101.203"],
   images: {
     // TODO : remove, dangerouslyAllowLocalIP by production
     dangerouslyAllowLocalIP: true,
