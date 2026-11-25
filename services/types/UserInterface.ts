@@ -5,8 +5,15 @@ export interface UserInterface {
   name: string;
   email: string;
 }
-export interface AuthInterface {
-  data: { token: string } & UserInterface;
+export interface MobileCheckInterface {
+  data: {
+    mobile_number: number;
+  };
+}
+export interface CodeCheckInterface {
+  data: {
+    access_token: string;
+  };
 }
 
 export interface UserSummaryInterface {

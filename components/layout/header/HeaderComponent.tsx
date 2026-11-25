@@ -1,6 +1,5 @@
 import Link from "next/link";
 import MenuIcon from "../../icons/MenuIcon";
-import UserIcon from "../../icons/UserIcon";
 import HeaderSearch from "./HeaderSearch";
 import ShoppingCart from "./ShoppingCart";
 import HomeFilledIcon from "@/components/icons/HomeFilledIcon";
@@ -15,6 +14,9 @@ import NavLink from "./NavLink";
 import { MobileMenueInterface } from "@/services/types";
 import Logo from "../Logo";
 import ScaleTwoIcon from "../../icons/ScaleTwoIcon";
+import UserAccountBtn from "./UserAccountBtn";
+import { Suspense } from "react";
+import { cookies } from "next/headers";
 
 const menuItems = [
   {
@@ -34,7 +36,11 @@ const menuItems = [
     to: "/",
   },
 ];
-const HeaderComponent = () => {
+const HeaderComponent = async () => {
+  const cookieStore = await cookies();
+  const userToken = cookieStore.get("token")?.value;
+  const userIsLoggedIn = !!userToken;
+
   const navLinkItems: MobileMenueInterface[] = [
     {
       exact: true,
@@ -132,15 +138,9 @@ const HeaderComponent = () => {
                 <ScaleTwoIcon />
               </div>
               {/* User Account Part */}
-              <Link
-                href="/"
-                className="flex items-center gap-2.5 p-2.5 rounded-normal bg-white text-text-black transition-all hover:bg-main-secondary hover:text-white"
-              >
-                <UserIcon />
-                <span className="font-normal text-md leading-[57%] tracking-[-0.01em]">
-                  User Account
-                </span>
-              </Link>
+              <Suspense fallback={<div>loading....</div>}>
+                <UserAccountBtn userIsLoggedIn={userIsLoggedIn} />
+              </Suspense>
             </div>
           </div>
         </div>

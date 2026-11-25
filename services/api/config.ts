@@ -1,5 +1,4 @@
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
 import { logoutApi } from "./auth/AuthApi";
 
 interface ErrorResponse {
@@ -22,8 +21,17 @@ const getAuthToken = async () => {
     token: token ? `Bearer ${token}` : "",
   };
 };
-//  revalidate ==> s=>seconds
+const getCartToken = async () => {
+  const cookieStore = await cookies();
+  const token = cookieStore.get("user_cart_token")?.value;
+
+  return {
+    cartToken: token ?? "",
+  };
+};
+//  revalidate unit ==> seconds
 interface FetchOptions extends RequestInit {
+  requiresCartToken?: boolean;
   requiresAuth?: boolean;
   isFormData?: boolean;
   params?: Record<string, string | number | boolean | undefined>;
@@ -44,11 +52,27 @@ function buildUrl(endpoint: string, params?: FetchOptions["params"]) {
   return queryString ? `${endpoint}?${queryString}` : endpoint;
 }
 
+export class ApiError extends Error {
+  constructor(
+    public status: number,
+    public messages: string[],
+    public errors?: Record<string, string[]>,
+  ) {
+    super(messages[0] ?? `Error ${status}`);
+  }
+}
+const FALLBACK: Record<number, string> = {
+  403: "Unauthorized",
+  413: "Entity is too big",
+  500: "Server Error",
+};
+
 async function baseFetch<T>(
   endpoint: string,
   options: FetchOptions = {},
 ): Promise<T> {
   const {
+    requiresCartToken = false,
     requiresAuth = false,
     isFormData = false,
     params,
@@ -66,6 +90,10 @@ async function baseFetch<T>(
     const { token } = await getAuthToken();
     (finalHeaders as Record<string, string>)["Authorization"] = token;
   }
+  if (requiresAuth) {
+    const { cartToken } = await getCartToken();
+    (finalHeaders as Record<string, string>)["user_cart_token"] = cartToken;
+  }
 
   const url = buildUrl(`${apiUrl}${endpoint}`, params);
 
@@ -75,24 +103,33 @@ async function baseFetch<T>(
   });
 
   if (response.status >= 200 && response.status < 400) {
-    const data = await response.json().catch(() => null);
-    await showResponse(response.status, data);
-    return data as T;
+    return (await response.json().catch(() => null)) as T;
   }
 
   const errorData: ErrorResponse = await response.json().catch(() => ({}));
-  await showError(response.status, errorData);
-  throw { status: response.status, ...errorData };
+  if (response.status === 401) {
+    await logoutApi();
+  }
+  throw new ApiError(
+    response.status,
+    getErrorMessages(response.status, errorData),
+    errorData.errors,
+  );
 }
 
 export const api = {
   get: <T>(endpoint: string, options?: FetchOptions) =>
-    baseFetch<T>(endpoint, { ...options, method: "GET" }),
+    baseFetch<T>(endpoint, {
+      ...options,
+      method: "GET",
+      requiresCartToken: true,
+    }),
   post: <T>(endpoint: string, body?: unknown, options?: FetchOptions) =>
     baseFetch<T>(endpoint, {
       ...options,
       method: "POST",
       body: JSON.stringify(body),
+      requiresCartToken: true,
     }),
   put: <T>(endpoint: string, body?: unknown, options?: FetchOptions) =>
     baseFetch<T>(endpoint, {
@@ -171,82 +208,14 @@ export const storageApi = {
     }),
 };
 
-const showResponse = async (status: number, data: any) => {
+const getErrorMessages = (status: number, data: ErrorResponse) => {
   const messages: string[] = [];
-
-  switch (status) {
-    case 401:
-      await logoutApi();
-      redirect("/login");
-      break;
-    case 200:
-    case 201:
-      if (data?.message) {
-        messages.push(data.message);
-      }
-      break;
-    default:
-      messages.push(`Error ${status}`);
-      break;
-  }
-  // messages.map((message) => toast.success(message));
+  if (data.error) messages.push(data.error);
+  if (data.errors) messages.push(...Object.values(data.errors).flat());
+  if (!messages.length && data.message) messages.push(data.message);
+  if (!messages.length) messages.push(FALLBACK[status] ?? `Error ${status}`);
+  return messages;
 };
-
-const showError = async (status: number, data: ErrorResponse) => {
-  const messages: string[] = [];
-
-  switch (status) {
-    case 422:
-      if (data?.error) {
-        messages.push(String(data.error));
-      }
-      if (data?.errors) {
-        const text = Object.values(data.errors);
-        text.forEach((t) => {
-          messages.push(String(t));
-        });
-      }
-      break;
-    case 400:
-      if (data?.error) {
-        messages.push(String(data.error));
-      }
-      messages.push(data?.message ?? `Error ${status}`);
-      break;
-    case 401:
-      await logoutApi();
-      redirect("/login");
-      break;
-    case 402:
-      if (data?.message) {
-        messages.push(data.message);
-      }
-      break;
-    case 403:
-      if (codeAlreadyExist(status)) return;
-      messages.push(data?.message ?? "Unauthorized");
-      break;
-    case 419:
-      if (codeAlreadyExist(status)) return;
-      messages.push(data?.message ?? `Error ${status}`);
-      break;
-    case 409:
-      if (codeAlreadyExist(status)) return;
-      messages.push(data?.message ?? `Error ${status}`);
-      break;
-    case 413:
-      if (codeAlreadyExist(status)) return;
-      messages.push(data?.message ?? "Entity is too big");
-      break;
-    default:
-      break;
-  }
-
-  statusCodesErrors.push(status);
-  clearStatusCodesErrors();
-  // messages.map((message) => toast.error(message));
-};
-
 const codeAlreadyExist = (code: number | string) => {
   return statusCodesErrors.filter((c) => c == code).length;
 };

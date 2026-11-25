@@ -133,7 +133,9 @@ const ProductPage = async ({ params, searchParams }: PropsInterface) => {
         </Suspense>
       )}
       {selectedQuestion && (
-        <AddAnswerModal selectedQuestionId={selectedQuestion} />
+        <Suspense fallback={<div>loading...</div>}>
+          <AddAnswerModal selectedQuestionId={selectedQuestion} />
+        </Suspense>
       )}
     </>
   );

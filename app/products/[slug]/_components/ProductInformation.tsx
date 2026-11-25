@@ -28,7 +28,10 @@ const ProductInformation = async ({
 
   return (
     <div className="flex flex-col gap-5 px-2 md:px-5">
-      <ProductInformationHeader />
+      {/* TODO: Add loading state for each section */}
+      <Suspense fallback={<div>loading...</div>}>
+        <ProductInformationHeader />
+      </Suspense>
       {tab == "attributes" && (
         <ProductAttributes attributes={attributes} product={product} />
       )}

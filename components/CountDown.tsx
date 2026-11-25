@@ -2,10 +2,12 @@
 
 import { useEffect, useState } from "react";
 
+type FormatTyp = "DHM" | "HMS" | "MS";
 interface PropsInterface {
   targetDate: string | number | Date;
   className?: string;
   onComplete?: () => void;
+  format?: FormatTyp;
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -23,7 +25,12 @@ const getRemaining = (target: number) => {
     finished: diff === 0,
   };
 };
-const CountDown = ({ targetDate, className, onComplete }: PropsInterface) => {
+const CountDown = ({
+  targetDate,
+  className,
+  onComplete,
+  format = "DHM",
+}: PropsInterface) => {
   const target = new Date(targetDate).getTime();
   const [time, setTime] = useState<ReturnType<typeof getRemaining> | null>(
     null,
@@ -45,13 +52,16 @@ const CountDown = ({ targetDate, className, onComplete }: PropsInterface) => {
   }, [target, onComplete]);
 
   if (!time) {
-    return <span className={className}>-- : -- : --</span>;
+    return (
+      <span className={className}>-- : -- {format !== "MS" && ": --"}</span>
+    );
   }
 
   return (
     <span className={className} dir="ltr">
-      {time.days > 0 && `${time.days} days `}
-      {pad(time.hours)}:{pad(time.minutes)}:{pad(time.seconds)}
+      {time.days > 0 && format == "DHM" && `${time.days} days `}
+      {format !== "MS" && pad(time.hours) + ":"}
+      {pad(time.minutes)}:{pad(time.seconds)}
     </span>
   );
 };
