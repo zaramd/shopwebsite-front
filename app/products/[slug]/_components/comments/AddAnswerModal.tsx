@@ -56,15 +56,7 @@ const AddAnswerModal = ({ selectedQuestionId }: PropsInterface) => {
                     </span>
                   </button>
                 </div>
-                <TextareaInput
-                  name="description"
-                  placeHolder="answer"
-                  error={
-                    errors.description && touched.description
-                      ? errors.description
-                      : undefined
-                  }
-                />
+                <TextareaInput name="description" placeHolder="answer" />
               </div>
               <div className="flex-1 flex items-end">
                 <SubmitBtn label="send Question" bg="secondary" />

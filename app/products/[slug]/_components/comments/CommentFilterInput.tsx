@@ -6,10 +6,6 @@ import Link from "next/link";
 
 const commentFilterItems: { title: string; value: CommentFilterType }[] = [
   {
-    title: "All",
-    value: "",
-  },
-  {
     title: "Comments",
     value: "comments",
   },

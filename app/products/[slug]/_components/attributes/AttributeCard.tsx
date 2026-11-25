@@ -1,24 +1,33 @@
 import ArrowDownIcon from "@/components/icons/ArrowDownIcon";
+import { getAttributeValue } from "@/services/helpers";
+import { ProductAttributeInterface } from "@/services/types/ProductInterface";
 import Image from "next/image";
 
-const AttributeCard = () => {
-  const hasContent = Math.random() < 0.5 ? 0 : 1;
+interface PropsInterface {
+  attribute: ProductAttributeInterface;
+  productName: string;
+}
+const AttributeCard = ({ attribute, productName }: PropsInterface) => {
+  const hasContent = !!attribute.content;
   return (
     <details name="attribute" className="group rounded-lg bg-white">
       <summary
         className={`flex list-none items-center gap-2.5 py-2 px-4 [&::-webkit-details-marker]:hidden ${!!hasContent && "cursor-pointer"}`}
       >
-        <Image
-          width={24}
-          height={24}
-          alt="attribute"
-          src="/images/image1.png"
-        />
+        <div className="relative w-6 h-6 rounded-[10px] border-2 overflow-hidden">
+          <Image
+            src={attribute.attribute.media.icon.file}
+            width={24}
+            height={24}
+            alt={`${productName} ${attribute.attribute.name}`}
+            className="w-full h-auto object-contain"
+          />
+        </div>
         <span className="font-medium text-sm leading-[178%] tracking-[-0.01em] text-text-black">
-          CPU:
+          {attribute.attribute.name}
         </span>
         <span className="grow font-normal text-sm leading-[98%] text-text-black/80">
-          Qualcomm Snapdragon 888
+          {getAttributeValue(attribute)}
         </span>
         {!!hasContent && (
           <span className="text-text-black shrink-0 transition-transform duration-300 group-open:rotate-180">
@@ -27,10 +36,7 @@ const AttributeCard = () => {
         )}
       </summary>
       {!!hasContent && (
-        <div className="px-4 pb-4 text-text-black/70">
-          Views and opinions Views and opinions Views and opinions Views and
-          opinions Views and opinions Views and opinions Views and opinions
-        </div>
+        <div className="px-4 pb-4 text-text-black/70">{attribute.content}</div>
       )}
     </details>
   );

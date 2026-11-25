@@ -2,16 +2,24 @@ import Image from "next/image";
 import CpuChargeIcon from "../icons/CpuChargeIcon";
 import { ProductSummaryInterface } from "@/services/types/ProductInterface";
 import Link from "next/link";
+import CountDown from "../CountDown";
+
+type bgType = "bg-white" | "bg-body";
 
 interface PropsInterface {
   product: ProductSummaryInterface;
+  bg: bgType;
 }
-const ProductCard = ({ product }: PropsInterface) => {
+const ProductCard = ({ product, bg }: PropsInterface) => {
+  const bgWhite =
+    "bg-[linear-gradient(159.53deg,rgba(219,238,246,0.4)_1.09%,rgba(219,238,246,0.3)_99.09%)]";
+  const bgBody =
+    "bg-[linear-gradient(159.53deg,rgba(255,255,255,0.4)_1.09%,rgba(255,255,255,0.3)_99.09%)]";
   return (
     <Link
-      href={`products/${product.slug}`}
-      className="relative w-full min-h-98.25 flex flex-col justify-between gap-3.75 py-2.5 rounded-lg cursor-pointer 
-    bg-[linear-gradient(159.53deg,rgba(219,238,246,0.4)_1.09%,rgba(219,238,246,0.3)_99.09%)] backdrop-blur-[10px] group"
+      href={`/products/${product.slug}`}
+      className={`relative w-full min-h-98.25 flex flex-col justify-between gap-3.75 py-2.5 rounded-lg cursor-pointer 
+     backdrop-blur-[10px] group ${bg === "bg-white" && bgWhite} ${bg === "bg-body" && bgBody}`}
     >
       <div className="relative shrink-0 w-full h-50 pt-2.5">
         {/* TODO: set default image for product im public images  */}
@@ -48,7 +56,12 @@ const ProductCard = ({ product }: PropsInterface) => {
           </div>
           {/* TODO: Implement count down  */}
           <div className="w-full flex items-center justify-end gap-2.5 p-2.5 bg-main-trinity text-white">
-            <span className="font-medium text-xs leading-[119%]">23:10:14</span>
+            {product.special?.to_expire_in_timestamp && (
+              <CountDown
+                className="font-medium text-xs leading-[119%]"
+                targetDate={product.special?.to_expire_in_timestamp * 1000}
+              />
+            )}
           </div>
         </div>
       )}

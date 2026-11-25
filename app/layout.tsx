@@ -4,6 +4,7 @@ import HeaderComponent from "@/components/layout/header/HeaderComponent";
 import FooterComponent from "@/components/layout/FooterComponent";
 import type { Viewport } from "next";
 import { jost, audioWide } from "@/config/fonts";
+import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
   title: "shop",
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </div>
         <FooterComponent />
+        <Toaster position="top-right" richColors/>
       </body>
     </html>
   );

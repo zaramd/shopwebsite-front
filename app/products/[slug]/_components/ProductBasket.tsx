@@ -6,10 +6,18 @@ import OutlineMessageTextIcon from "@/components/icons/OutlineMessageTextIcon";
 import OutlineShieldTickIcon from "@/components/icons/OutlineShieldTickIcon";
 import StarIcon from "@/components/icons/StarIcon";
 import CartBtn from "./cartBtn/CartBtn";
+import {
+  ProductInterface,
+  ProductItemInterface,
+} from "@/services/types/ProductInterface";
 
-const ProductBasket = () => {
-  const rate = 3.2;
-  const starPercent = (rate * 100) / 5;
+interface PropsInterface {
+  product: ProductInterface;
+  selectedItem?: ProductItemInterface;
+}
+
+const ProductBasket = ({ product, selectedItem }: PropsInterface) => {
+  const starPercent = product.rate_avg * 100;
 
   return (
     <div className="flex flex-col gap-2.5 pb-2.5 rounded-md bg-body overflow-hidden">
@@ -31,13 +39,15 @@ const ProductBasket = () => {
             </div>
           </div>
           <span className="font-medium text-lg leading-[102%] text-text-white">
-            {rate}
+            {product.rate_avg}
           </span>
         </div>
         {/* Rate Section  */}
         <div className="flex items-center justify-center gap-1.25 text-text-white">
           <OutlineMessageTextIcon />
-          <span className="font-medium text-lg leading-[102%]">210</span>
+          <span className="font-medium text-lg leading-[102%]">
+            {product.comment_count}
+          </span>
         </div>
         {/* Register Section  */}
         <div className="flex items-center justify-center gap-1.25 text-text-white">
@@ -48,6 +58,7 @@ const ProductBasket = () => {
         </div>
       </div>
       <div className="flex-1 flex flex-col justify-between gap-2.5 px-2.5">
+        {/* TODO: mach diese Teil nach login Teil */}
         {/* Btns Section  */}
         <div className="grid grid-cols-3 gap-2.5  items-center">
           <button
@@ -90,35 +101,41 @@ const ProductBasket = () => {
           </div>
           <div className="flex gap-2.5 items-center">
             <span className="font-medium text-sm leading-[102%] text-text-black">
-              zarin fanavaran
+              {selectedItem?.guarantee.name}
             </span>
           </div>
         </div>
         <span className="font-medium text-sm leading-[178%] tracking-[-0.01em] text-main-trinity">
-          You will earn 30 points by purchasing this product.
+          You will earn {product.point_amount} points by purchasing this
+          product.
         </span>
         {/* Price Part  */}
         <div className="grid gap-2.5 items-center justify-end">
-          <span className="font-medium text-sm leading-[68%] text-stroke line-through decoration-2 decoration-main-primary">
-            $10000
-          </span>
+          {!!selectedItem?.has_discount && (
+            <span className="font-medium text-sm leading-[68%] text-stroke line-through decoration-2 decoration-main-primary">
+              {selectedItem.price_prettified}
+            </span>
+          )}
           <span className="font-medium text-xl leading-[68%] tracking-[0.01rem] text-gray-700">
-            $800
+            {selectedItem?.discounted}
           </span>
         </div>
+        {/* TODO: mach diese Teil nach login Teil */}
         {/* Add Btn  */}
         <div className="w-full hidden md:block">
           <CartBtn />
         </div>
-        <div className="block md:hidden fixed z-10 bottom-[58px] left-0 bg-white shadow-[0px_-1px_4px_0px_#0000001F] w-full px-5 py-2.5">
+        <div className="block md:hidden fixed z-10 bottom-14.5 left-0 bg-white shadow-[0px_-1px_4px_0px_#0000001F] w-full px-5 py-2.5">
           <div className="flex items-center justify-between">
             {/* Price Part  */}
             <div className="grid gap-2.5 items-center justify-end">
-              <span className="font-medium text-sm leading-[68%] text-stroke line-through decoration-2 decoration-main-primary">
-                $10000
-              </span>
+              {!!selectedItem?.has_discount && (
+                <span className="font-medium text-sm leading-[68%] text-stroke line-through decoration-2 decoration-main-primary">
+                  {selectedItem.price_prettified}
+                </span>
+              )}
               <span className="font-medium text-xl leading-[68%] tracking-[0.01rem] text-gray-700">
-                $800
+                {selectedItem?.discounted}
               </span>
             </div>
             <div className="w-fit">
