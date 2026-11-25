@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Fragment } from "react/jsx-runtime";
 import ProductGallerys from "./_components/ProductGallerys";
 import ProductSummaryInformation from "./_components/ProductSummaryInformation";
-import ProductBasket from "./_components/ProductBasket";
+import ProductBasket from "./_components/basketSection/ProductBasket";
 import ProductInformation from "./_components/ProductInformation";
 import {
   CommentFilterType,

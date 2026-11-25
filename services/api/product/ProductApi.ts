@@ -5,14 +5,17 @@ import {
   GetProductSidebarApiInterface,
   GetProductsSliderApiInterface,
 } from "@/services/types/ProductInterface";
-import { api } from "../config";
+import { api, authApi } from "../config";
 
 const prefix = "/products";
 
 export const getProductApi = async (slug: string) => {
-  const response = await api.get<GetProductApiInterface>(`${prefix}/${slug}`, {
-    next: { revalidate: 300, tags: [`product-${slug}`] },
-  });
+  const response = await authApi.get<GetProductApiInterface>(
+    `${prefix}/${slug}`,
+    {
+      next: { revalidate: 300, tags: [`product-${slug}`] },
+    },
+  );
   return response.data;
 };
 
@@ -73,3 +76,5 @@ export const getProductquestionsApi = async (
   );
   return response;
 };
+
+
