@@ -51,13 +51,15 @@ const ProductInformation = async ({
         </div>
       </ProductTabWrapper>
       <ProductTabWrapper tabValue="comments">
-        <Suspense fallback={<div>loading...</div>}>
-          <CommentsSection
-            commentFilter={commentFilter}
-            queries={queries}
-            productId={product?.id}
-          />
-        </Suspense>
+        {!!product?.id && (
+          <Suspense fallback={<div>loading...</div>}>
+            <CommentsSection
+              commentFilter={commentFilter}
+              queries={queries}
+              productId={product.id}
+            />
+          </Suspense>
+        )}
       </ProductTabWrapper>
     </div>
   );

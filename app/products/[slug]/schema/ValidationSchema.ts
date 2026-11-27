@@ -1,7 +1,12 @@
 import * as Yup from "yup";
 
 export const AddQuestionValidation = Yup.object({
-  description: Yup.string().required("description is required."),
+  body: Yup.string().required("description is required."),
+  product_id: Yup.number(),
+});
+
+export const AddAnswerValidation = Yup.object({
+  body: Yup.string().required("description is required."),
 });
 
 export const AddCommentValidation = Yup.object({

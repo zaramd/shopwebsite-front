@@ -10,7 +10,7 @@ import { Suspense } from "react";
 interface PropsInterface {
   commentFilter: CommentFilterType;
   queries: SearchParamsType;
-  productId?: number;
+  productId: number;
 }
 const CommentsSection = ({
   commentFilter,
@@ -29,7 +29,7 @@ const CommentsSection = ({
           </span>
           <CommentFilterInput queries={queries} commentFilter={commentFilter} />
         </div>
-        <CommentAddBtns />
+        <CommentAddBtns productId={productId}  />
       </div>
       <div className="relative w-full bg-body rounded-md p-5 pt-15 overflow-hidden">
         <div className="absolute z-1 top-[-1%] left-[-2%] rounded-[40px] pb-1.25 pt-5 pr-5 pl-10 bg-main-secondary">

@@ -4,16 +4,20 @@ import { Form, Formik } from "formik";
 import OutlineCopyIcon from "@/components/icons/OutlineCopyIcon";
 import SubmitBtn from "@/components/btn/SubmitBtn";
 import TextareaInput from "@/components/inputs/TextareaInput";
-import { AddQuestionValidation } from "../../schema/ValidationSchema";
-import { useEffect, useState } from "react";
+import { AddAnswerValidation } from "../../schema/ValidationSchema";
+import { useEffect, useState, useTransition } from "react";
 import { useSearchParams } from "next/navigation";
 import { QuestionInterface } from "@/services/types/ProductInterface";
 import { useFrontQueryUpdate } from "@/services/hooks/clientHooks";
+import { StoreReplyApi } from "@/services/api/question/QuestionApi";
+import { toast } from "sonner";
+import { showApiErrors } from "@/services/api/showApiErrors";
 
 interface PropsInterface {
   questions: QuestionInterface[];
 }
 const AddAnswerModal = ({ questions }: PropsInterface) => {
+  const [isPending, startTransaction] = useTransition();
   const params = useSearchParams();
   const questionId = params.get("question");
   const question = questions.find((q) => q.id == Number(questionId));
@@ -26,9 +30,21 @@ const AddAnswerModal = ({ questions }: PropsInterface) => {
     }
   }, [questionId]);
 
-  const submitAnswer = (data: { description: string }) => {};
+  const submitAnswer = (data: { body: string }) => {
+    if (!questionId) return;
+    startTransaction(async () => {
+      const response = await StoreReplyApi(Number(questionId), data);
+      if (response.success) {
+        toast.success("your answer stored successfully");
+        closeModal();
+        return;
+      }
+      showApiErrors(response);
+    });
+  };
 
   const closeModal = () => {
+    setAddAnswerModalIsOpen(false);
     setFrontQuery({ question: null });
   };
   return (
@@ -44,12 +60,12 @@ const AddAnswerModal = ({ questions }: PropsInterface) => {
         </div>
         <Formik
           initialValues={{
-            description: "",
+            body: "",
           }}
-          validationSchema={AddQuestionValidation}
+          validationSchema={AddAnswerValidation}
           onSubmit={(values) => submitAnswer(values)}
         >
-          {({ errors, touched }) => (
+          {() => (
             <Form className="flex flex-col gap-5">
               <div className="grid gap-2.5 p-5 rounded-md bg-body">
                 <div className="flex items-center justify-between">
@@ -63,10 +79,14 @@ const AddAnswerModal = ({ questions }: PropsInterface) => {
                     </span>
                   </button>
                 </div>
-                <TextareaInput name="description" placeHolder="answer" />
+                <TextareaInput name="body" placeHolder="answer" />
               </div>
               <div className="flex-1 flex items-end">
-                <SubmitBtn label="send Question" bg="secondary" />
+                <SubmitBtn
+                  label="send Question"
+                  bg="secondary"
+                  isLoading={isPending}
+                />
               </div>
             </Form>
           )}

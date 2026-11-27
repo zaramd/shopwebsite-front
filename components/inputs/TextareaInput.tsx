@@ -12,7 +12,7 @@ const TextareaInput = ({ name, placeHolder }: PropsInterface) => {
     <div className="w-full">
       <Field
         name={name}
-        className="w-full bg-white rounded-lg p-2.5 border border-stroke outline-0"
+        className={`w-full bg-white rounded-lg p-2.5 border border-stroke outline-0 ${!!error && "border-red!"}`}
         as="textarea"
         col={10}
         rows={10}

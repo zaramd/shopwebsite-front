@@ -7,7 +7,10 @@ import CommentsApproveModal from "./CommentsApproveModal";
 import AddQuestionModal from "./AddQuestionModal";
 import AddCommentModal from "./AddCommentModal";
 
-const CommentAddBtns = () => {
+interface PropsInterface {
+  productId: number;
+}
+const CommentAddBtns = ({ productId }: PropsInterface) => {
   const [addQuestionModalIsOpen, setAddQuestionModalIsOpen] = useState(false);
   const [addCommentModalIsOpen, setAddCommentModalIsOpen] = useState(false);
   const [approveModalIsOpen, setApproveModalIsOpen] = useState(false);
@@ -30,6 +33,7 @@ const CommentAddBtns = () => {
       />
       {/* Modals  */}
       <AddQuestionModal
+        productId={productId}
         AddQuestionModalIsOpen={addQuestionModalIsOpen}
         onClose={() => setAddQuestionModalIsOpen(false)}
         onSubmited={() => {
