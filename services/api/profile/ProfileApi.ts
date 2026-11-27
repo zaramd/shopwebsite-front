@@ -1,5 +1,8 @@
 "use server";
-import { UserStockNotificationApiInterface } from "@/services/types/ProfileInterface";
+import {
+  UserStockNotificationApiInterface,
+  UserWishlistApiInterface,
+} from "@/services/types/ProfileInterface";
 import { authApi } from "../config";
 import { safeAction } from "../safeAction";
 
@@ -17,7 +20,7 @@ export const userStockNotificationApi = async (productItem: number) => {
   });
 };
 
-export const addToStockNotification = async (productItem: number) => {
+export const addToStockNotificationApi = async (productItem: number) => {
   return safeAction(async () => {
     const response = await authApi.post(
       `${prefix}/stock-notifications/${productItem}`,
@@ -28,10 +31,46 @@ export const addToStockNotification = async (productItem: number) => {
     return response;
   });
 };
-export const removeStockNotification = async (productItem: number) => {
+export const removeStockNotificationApi = async (productItem: number) => {
   return safeAction(async () => {
     const response = await authApi.delete(
       `${prefix}/stock-notifications/${productItem}`,
+      {
+        next: { revalidate: 0 },
+      },
+    );
+    return response;
+  });
+};
+
+export const getIsInUserWishlistApi = async (productId: number) => {
+  return safeAction(async () => {
+    const response = await authApi.get<UserWishlistApiInterface>(
+      `${prefix}/wishlists/${productId}/check`,
+      {
+        next: { revalidate: 0 },
+      },
+    );
+    return response.data;
+  });
+};
+
+export const addToWishlistApi = async (productId: number) => {
+  return safeAction(async () => {
+    const response = await authApi.post(
+      `${prefix}/wishlists/${productId}/add`,
+      {
+        next: { revalidate: 0 },
+      },
+    );
+    return response;
+  });
+};
+
+export const removeWishlistApi = async (productId: number) => {
+  return safeAction(async () => {
+    const response = await authApi.delete(
+      `${prefix}/wishlists/${productId}/remove`,
       {
         next: { revalidate: 0 },
       },

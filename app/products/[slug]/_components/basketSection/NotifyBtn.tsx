@@ -2,8 +2,8 @@
 import LoadingSpinIcon from "@/components/icons/LoadingSpinIcon";
 import NotificationBingIcon from "@/components/icons/NotificationBingIcon";
 import {
-  addToStockNotification,
-  removeStockNotification,
+  addToStockNotificationApi,
+  removeStockNotificationApi,
   userStockNotificationApi,
 } from "@/services/api/profile/ProfileApi";
 import { showApiErrors } from "@/services/api/showApiErrors";
@@ -40,7 +40,7 @@ const NotifyBtn = ({ isDisabled }: PropsInterface) => {
   };
   const handleNotifyMe = async () => {
     startTransition(async () => {
-      const response = await addToStockNotification(selectedProductItem.id);
+      const response = await addToStockNotificationApi(selectedProductItem.id);
       if (response.success) {
         startTransition(() => setNotified(true));
       }
@@ -50,7 +50,7 @@ const NotifyBtn = ({ isDisabled }: PropsInterface) => {
 
   const handleRemoveNotify = async () => {
     startTransition(async () => {
-      const response = await removeStockNotification(selectedProductItem.id);
+      const response = await removeStockNotificationApi(selectedProductItem.id);
       if (response.success) {
         startTransition(() => setNotified(false));
       }

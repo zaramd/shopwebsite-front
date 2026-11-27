@@ -5,13 +5,12 @@ import OutlineMessageTextIcon from "@/components/icons/OutlineMessageTextIcon";
 import OutlineShieldTickIcon from "@/components/icons/OutlineShieldTickIcon";
 import StarIcon from "@/components/icons/StarIcon";
 import CartBtn from "../cartBtn/CartBtn";
-import {
-  ProductInterface,
-} from "@/services/types/ProductInterface";
+import { ProductInterface } from "@/services/types/ProductInterface";
 import { useIsLoggedIn } from "@/services/hooks/serverHooks";
 import NotifyBtn from "./NotifyBtn";
 import Guarantee from "./Guarantee";
 import Price from "./Price";
+import AddWishlistBtn from "./AddWishlistBtn";
 
 interface PropsInterface {
   product: ProductInterface;
@@ -21,6 +20,7 @@ const ProductBasket = async ({ product }: PropsInterface) => {
   const starPercent = product.rate_avg * 100;
   const userLoggedIn = await useIsLoggedIn();
   const notifyBtnDisabled = !userLoggedIn || !product.in_stock_notificationable;
+  const wishlistBtnDisabled = !userLoggedIn || !product.wishlistable;
 
   return (
     <div className="flex flex-col gap-2.5 rounded-md bg-body overflow-hidden">
@@ -73,15 +73,11 @@ const ProductBasket = async ({ product }: PropsInterface) => {
               </span>
             </button>
             <NotifyBtn isDisabled={notifyBtnDisabled} />
-            <button
-              type="button"
-              className="w-full flex gap-2.5 items-center p-2.5 rounded-normal bg-text-white backdrop-blur-xl"
-            >
-              <OutlineHeartTickIcon />
-              <span className="font-medium text-sm leading-[102%] text-text-black">
-                interested
-              </span>
-            </button>
+            <AddWishlistBtn
+              isDisabled={wishlistBtnDisabled}
+              isInUserWishlist={product.in_user_wishlist === 1}
+              productId={product.id}
+            />
           </div>
           {/* Seprator  */}
           <div className="w-full border border-hr-gray rounded-[7px]" />
