@@ -4,7 +4,7 @@ import { Fragment } from "react/jsx-runtime";
 import ProductGallerys from "./_components/ProductGallerys";
 import ProductSummaryInformation from "./_components/ProductSummaryInformation";
 import ProductBasket from "./_components/basketSection/ProductBasket";
-import ProductInformation from "./_components/ProductInformation";
+import ProductInformation from "./_components/information/ProductInformation";
 import {
   CommentFilterType,
   ProductInterface,
@@ -111,7 +111,6 @@ const ProductPage = async ({ params, searchParams }: PropsInterface) => {
       {/* Main Information */}
       <ProductInformation
         queries={queries}
-        tab={tab}
         commentFilter={commentFilter}
         product={product}
       />

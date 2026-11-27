@@ -39,7 +39,7 @@ interface SpecialInterface {
 export type DiscountType = "NONE" | "PERCENT" | "AMOUNT";
 
 export type ProductPageTabType =
-  | "attributes"
+  | ""
   | "brief"
   | "articles"
   | "comments";
