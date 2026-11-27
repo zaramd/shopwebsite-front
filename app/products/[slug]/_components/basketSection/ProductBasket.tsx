@@ -7,18 +7,17 @@ import StarIcon from "@/components/icons/StarIcon";
 import CartBtn from "../cartBtn/CartBtn";
 import {
   ProductInterface,
-  ProductItemInterface,
 } from "@/services/types/ProductInterface";
 import { useIsLoggedIn } from "@/services/hooks/serverHooks";
 import NotifyBtn from "./NotifyBtn";
-import { Suspense } from "react";
+import Guarantee from "./Guarantee";
+import Price from "./Price";
 
 interface PropsInterface {
   product: ProductInterface;
-  selectedItem?: ProductItemInterface;
 }
 
-const ProductBasket = async ({ product, selectedItem }: PropsInterface) => {
+const ProductBasket = async ({ product }: PropsInterface) => {
   const starPercent = product.rate_avg * 100;
   const userLoggedIn = await useIsLoggedIn();
   const notifyBtnDisabled = !userLoggedIn || !product.in_stock_notificationable;
@@ -73,14 +72,7 @@ const ProductBasket = async ({ product, selectedItem }: PropsInterface) => {
                 compare
               </span>
             </button>
-            {selectedItem && (
-              <Suspense fallback={<div>loading...</div>}>
-                <NotifyBtn
-                  isDisabled={notifyBtnDisabled}
-                  selectedItem={selectedItem}
-                />
-              </Suspense>
-            )}
+            <NotifyBtn isDisabled={notifyBtnDisabled} />
             <button
               type="button"
               className="w-full flex gap-2.5 items-center p-2.5 rounded-normal bg-text-white backdrop-blur-xl"
@@ -102,9 +94,7 @@ const ProductBasket = async ({ product, selectedItem }: PropsInterface) => {
               </span>
             </div>
             <div className="flex gap-2.5 items-center">
-              <span className="font-medium text-sm leading-[102%] text-text-black">
-                {selectedItem?.guarantee.name}
-              </span>
+              <Guarantee />
             </div>
           </div>
           <span className="font-medium text-sm leading-[178%] tracking-[-0.01em] text-main-trinity">
@@ -116,17 +106,9 @@ const ProductBasket = async ({ product, selectedItem }: PropsInterface) => {
 
       {/* Price Part  */}
       <div className="flex-1 flex flex-col justify-end gap-2.5 p-2.5">
-        <div className="grid gap-2.5 items-center justify-end">
-          {!!selectedItem?.has_discount && (
-            <span className="font-medium text-sm leading-[68%] text-stroke line-through decoration-2 decoration-main-primary">
-              {selectedItem.price_prettified}
-            </span>
-          )}
-          <span className="font-medium text-xl leading-[68%] tracking-[0.01rem] text-gray-700">
-            {selectedItem?.discounted}
-          </span>
+        <div className="hidden md:block">
+          <Price />
         </div>
-        {/* TODO: mach diese Teil nach login Teil */}
         {/* Add Btn  */}
         <div className="w-full hidden md:block">
           <CartBtn />
@@ -136,16 +118,7 @@ const ProductBasket = async ({ product, selectedItem }: PropsInterface) => {
       <div className="block md:hidden fixed z-10 bottom-14.5 left-0 bg-white shadow-[0px_-1px_4px_0px_#0000001F] w-full px-5 py-2.5">
         <div className="flex items-center justify-between">
           {/* Price Part  */}
-          <div className="grid gap-2.5 items-center justify-end">
-            {!!selectedItem?.has_discount && (
-              <span className="font-medium text-sm leading-[68%] text-stroke line-through decoration-2 decoration-main-primary">
-                {selectedItem.price_prettified}
-              </span>
-            )}
-            <span className="font-medium text-xl leading-[68%] tracking-[0.01rem] text-gray-700">
-              {selectedItem?.discounted}
-            </span>
-          </div>
+          <Price />
           <div className="w-fit">
             <CartBtn />
           </div>

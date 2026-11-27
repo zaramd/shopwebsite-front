@@ -12,12 +12,11 @@ import {
   ProductPageTabType,
 } from "@/services/types/ProductInterface";
 import Features from "./_components/Features";
-import ProductSlider from "@/components/home/ProductSlider";
-import AddAnswerModal from "./_components/comments/AddAnswerModal";
 import { getProductApi } from "@/services/api/product/ProductApi";
-import CountDown from "@/components/CountDown";
 import { Suspense } from "react";
 import Relatives from "./_components/Relatives";
+import { ProductProvider } from "@/services/context/ProductContext";
+import SpecialInfo from "./_components/SpecialInfo";
 
 interface PropsInterface {
   params: Promise<{ slug: string }>;
@@ -34,39 +33,33 @@ const ProductPage = async ({ params, searchParams }: PropsInterface) => {
   const queries = await searchParams;
   const tab = queries.tab ?? "attributes";
   const commentFilter = queries.filter ?? "comments";
-  const selectedQuestion = queries.question;
   const product: ProductInterface = await getProductApi(slug);
   const productId = product.id;
   const productItems = product?.items ?? [];
-  const mainItem: ProductItemInterface | undefined = productItems.find(
-    (item) => item.is_main,
-  );
-  const selectedItem = queries.color
-    ? productItems.find((item) => String(item.id) == queries.color)
-    : mainItem;
-  const selectedItemImage = selectedItem?.media.main;
+  const productItemsContext = productItems.map((item) => {
+    return {
+      id: item.id,
+      guarantee: item.guarantee.name,
+      special_info: item.special_info,
+      media: item.media.main,
+      has_discount: !!item.has_discount,
+      price_prettified: item.price_prettified,
+      discounted_prettified: item.discounted_prettified,
+    };
+  });
+  const mainItem: ProductItemInterface | undefined =
+    productItems.find((item) => item.is_main) ?? productItems[0];
   const breadcrumbItems = product?.bread_crumb ?? [];
   const attributes = product?.attributes ?? [];
   const mainAttributes = attributes.filter((attr) => attr.is_main);
   console.log("product id", product.id);
   return (
-    <>
+    <ProductProvider
+      productItems={productItemsContext}
+      initialItemId={Number(queries.color) ?? mainItem.id}
+    >
       {/* Special Section */}
-      <div className="flex justify-center min-w-3 min-h-13.5 px-2 md:px-5 md:justify-between">
-        {selectedItem?.special_info?.to_expire_in_timestamp && (
-          <div className="flex items-center justify-center gap-2.5 p-5 rounded-b-[10px] bg-main-trinity text-text-white">
-            <span className="font-medium text-lg leading-[49%]">
-              Special sale
-            </span>
-            <CountDown
-              className="font-medium text-md leading-[79%] tracking-[0.01em]"
-              targetDate={
-                selectedItem?.special_info.to_expire_in_timestamp * 1000
-              }
-            />
-          </div>
-        )}
-      </div>
+      <SpecialInfo />
       {/* Breadcrump Section */}
       <div className="flex gap-0.5 items-center px-2 md:px-5 overflow-x-scroll hide-scrollbar motion-safe:scroll-smooth">
         {breadcrumbItems.map((item, i) => {
@@ -102,20 +95,16 @@ const ProductPage = async ({ params, searchParams }: PropsInterface) => {
       {/* Product image Section  */}
       <div className="grid gap-5 px-2 md:px-5 md:grid-cols-3">
         <ProductGallerys
-          selectedImage={selectedItemImage}
           productItems={productItems}
-          mainItem={mainItem}
           gallery={product?.media.gallery ?? []}
           ProductName={product.name_en}
         />
         <ProductSummaryInformation
-          selectedItem={selectedItem}
           productItems={productItems}
           ProductName={product.name_en}
-          queries={queries}
           mainAttributes={mainAttributes}
         />
-        <ProductBasket product={product} selectedItem={selectedItem} />
+        <ProductBasket product={product} />
       </div>
       {/* Features Section  */}
       <Features features={product.features} ProductName={product.name_en} />
@@ -132,12 +121,7 @@ const ProductPage = async ({ params, searchParams }: PropsInterface) => {
           <Relatives productId={productId} />
         </Suspense>
       )}
-      {selectedQuestion && (
-        <Suspense fallback={<div>loading...</div>}>
-          <AddAnswerModal selectedQuestionId={selectedQuestion} />
-        </Suspense>
-      )}
-    </>
+    </ProductProvider>
   );
 };
 

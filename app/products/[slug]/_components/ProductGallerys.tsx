@@ -1,6 +1,7 @@
 "use client";
 import CloseCircleIcon from "@/components/icons/CloseCircleIcon";
 import ModalLayout from "@/components/layout/modal/ModalLayout";
+import { useProductContext } from "@/services/context/ProductContext";
 import { MediaInterface } from "@/services/types";
 import { ProductItemInterface } from "@/services/types/ProductInterface";
 import Image from "next/image";
@@ -8,29 +9,23 @@ import { useEffect, useState } from "react";
 
 interface PropsInterface {
   productItems: ProductItemInterface[] | [];
-  mainItem?: ProductItemInterface;
   gallery: MediaInterface[] | [];
   ProductName: string;
-  selectedImage?: MediaInterface;
 }
-// TODO: make this component to server component
 const ProductGallerys = ({
   productItems,
-  mainItem,
   gallery,
   ProductName,
-  selectedImage,
 }: PropsInterface) => {
+  const { selectedProductItem } = useProductContext();
   const [galleryIsOpen, setGalleryIsOpen] = useState(false);
-  const [selectedFile, setSelectedFile] = useState(
-    selectedImage ?? mainItem?.media.main ?? null,
-  );
+  const [selectedFile, setSelectedFile] = useState(selectedProductItem.media);
   const mediaItems = productItems
     .map((item) => item.media.main)
     .concat(gallery);
   useEffect(
-    () => setSelectedFile(selectedImage ?? mainItem?.media.main ?? null),
-    [selectedImage],
+    () => setSelectedFile(selectedProductItem.media),
+    [selectedProductItem],
   );
   const openModal = () => {
     setGalleryIsOpen(true);

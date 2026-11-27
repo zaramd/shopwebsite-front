@@ -1,16 +1,12 @@
 import ExpandArrowIcon from "@/components/icons/ExpandArrowIcon";
 import MessageQuestionIcon from "@/components/icons/MessageQuestionIcon";
 import AnswerCard from "./AnswerCard";
-import ReplyIcon from "@/components/icons/ReplyIcon";
-import NavigateBtn from "@/components/btn/NavigateBtn";
-import { withQuery } from "@/services/hooks/serverHooks";
-import { SearchParamsType } from "@/services/types";
 import { QuestionInterface } from "@/services/types/ProductInterface";
+import AddAnswerBtn from "./AddAnswerBtn";
 interface PropsInterface {
-  queries: SearchParamsType;
   question: QuestionInterface;
 }
-const QuestionCard = ({ queries, question }: PropsInterface) => {
+const QuestionCard = ({  question }: PropsInterface) => {
   return (
     <div className="grid gap-5 p-5 rounded-md bg-white">
       <div className="flex items-center gap-2.5">
@@ -55,16 +51,8 @@ const QuestionCard = ({ queries, question }: PropsInterface) => {
           </div>
         </details>
       )}
-      {/* TODO:sumbmit answer btn  */}
       <div className="flex justify-end">
-        <NavigateBtn
-          href={withQuery(queries, {
-            question: question.id,
-          })}
-          label="Send reply"
-          icon={<ReplyIcon />}
-          scroll={false}
-        />
+        <AddAnswerBtn questionId={question.id} />
       </div>
     </div>
   );

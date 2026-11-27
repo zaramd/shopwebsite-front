@@ -6,6 +6,9 @@ import BagIcon from "@/components/icons/BagIcon";
 import OutlineMinusSquare from "@/components/icons/OutlineMinusSquare";
 import TrashIcon from "@/components/icons/TrashIcon";
 import { useState } from "react";
+{
+  /* TODO: mach diese Teil nach login Teil */
+}
 
 const CartBtn = () => {
   const [productCount, setProdductCount] = useState(0);

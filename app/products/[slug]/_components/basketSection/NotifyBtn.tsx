@@ -4,47 +4,58 @@ import NotificationBingIcon from "@/components/icons/NotificationBingIcon";
 import {
   addToStockNotification,
   removeStockNotification,
+  userStockNotificationApi,
 } from "@/services/api/profile/ProfileApi";
 import { showApiErrors } from "@/services/api/showApiErrors";
-import { ProductItemInterface } from "@/services/types/ProductInterface";
-import { useEffect, useState } from "react";
+import { useProductContext } from "@/services/context/ProductContext";
+import { useEffect, useState, useTransition } from "react";
 
 interface PropsInterface {
   isDisabled: boolean;
-  selectedItem: ProductItemInterface;
 }
-const NotifyBtn = ({ isDisabled, selectedItem }: PropsInterface) => {
-  const [loading, setLoading] = useState(false);
-  const [notified, setNotified] = useState(
-    !!selectedItem.in_user_stock_notification,
-  );
-  
+const NotifyBtn = ({ isDisabled }: PropsInterface) => {
+  const { selectedProductItem } = useProductContext();
+  const [notified, setNotified] = useState(false);
+  const [isPending, startTransition] = useTransition();
   useEffect(() => {
-    setNotified(!!selectedItem.in_user_stock_notification);
-  }, [selectedItem]);
+    getUserStockNotification();
+  }, [selectedProductItem.id]);
 
+  const getUserStockNotification = () => {
+    if (isDisabled) return;
+    startTransition(async () => {
+      const response = await userStockNotificationApi(selectedProductItem.id);
+      if (response.success) {
+        startTransition(() =>
+          setNotified(response?.data.in_user_stock_notification === 1),
+        );
+        return;
+      }
+      showApiErrors(response);
+    });
+  };
   const handleClick = () => {
     if (notified) handleRemoveNotify();
     else handleNotifyMe();
   };
   const handleNotifyMe = async () => {
-    setLoading(true);
-    const response = await addToStockNotification(selectedItem.id);
-    setLoading(false);
-    if (response.success) {
-      setNotified(true);
-    }
-    showApiErrors(response);
+    startTransition(async () => {
+      const response = await addToStockNotification(selectedProductItem.id);
+      if (response.success) {
+        startTransition(() => setNotified(true));
+      }
+      showApiErrors(response);
+    });
   };
 
   const handleRemoveNotify = async () => {
-    setLoading(true);
-    const response = await removeStockNotification(selectedItem.id);
-    setLoading(false);
-    if (response.success) {
-      setNotified(false);
-    }
-    showApiErrors(response);
+    startTransition(async () => {
+      const response = await removeStockNotification(selectedProductItem.id);
+      if (response.success) {
+        startTransition(() => setNotified(false));
+      }
+      showApiErrors(response);
+    });
   };
   return (
     <button
@@ -52,9 +63,10 @@ const NotifyBtn = ({ isDisabled, selectedItem }: PropsInterface) => {
       disabled={isDisabled}
       onClick={handleClick}
       className={`relative w-full flex gap-2.5 items-center p-2.5 rounded-normal text-text-black bg-text-white backdrop-blur-xl disabled:cursor-not-allowed! 
-      transition-colors hover:text-text-white hover:bg-main-trinity ${notified && "text-text-white! bg-main-primary!"}`}
+      transition-colors hover:text-text-white hover:bg-main-trinity ${isPending && "opacity-60"}
+       ${notified && !isPending && "text-text-white! bg-main-primary!"}`}
     >
-      {loading && <LoadingSpinIcon className="text-gray-400" size={30} />}
+      {isPending && <LoadingSpinIcon className="text-gray-400" size={30} />}
       <NotificationBingIcon />
       <span className="font-medium text-sm leading-[102%]">notify Me</span>
     </button>

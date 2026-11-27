@@ -7,7 +7,7 @@ const CommentUploadInput = () => {
 
   const deletePhoto = (id: number) => {};
   const uploadFile = (e: React.ChangeEvent<HTMLInputElement>) => {
-    console.log(e.target.files?.[0]);
+    // console.log(e.target.files?.[0]);
   };
 
   return (

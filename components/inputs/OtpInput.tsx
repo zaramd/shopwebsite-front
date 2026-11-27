@@ -25,7 +25,7 @@ const OtpInput = ({ name, length, onComplete }: PropsInterface) => {
       next[start + i] = digits[i];
     }
     setValues(next);
-    helper.setValue(next.join(''));
+    helper.setValue(next.join(""));
     refs.current[Math.min(start + digits.length, length - 1)]?.focus();
     if (next.every(Boolean)) onComplete?.(next.join(""));
   };
@@ -47,7 +47,7 @@ const OtpInput = ({ name, length, onComplete }: PropsInterface) => {
   };
 
   return (
-    <div  className="flex justify-between gap-5">
+    <div className="flex items-between gap-2.5 md:gap-5">
       {values.map((value, i) => (
         <input
           key={i}
@@ -64,7 +64,7 @@ const OtpInput = ({ name, length, onComplete }: PropsInterface) => {
           autoComplete={i === 0 ? "one-time-code" : "off"}
           maxLength={length}
           aria-label={`Digit ${i + 1}`}
-          className="size-14 rounded-md border border-gray bg-gray text-center text-lg outline-none focus:border-blue-500"
+          className="size-12 md:size-14 rounded-md border border-gray bg-gray text-center text-lg outline-none focus:border-blue-500"
         />
       ))}
     </div>

@@ -1,20 +1,25 @@
 "use client";
 import UserIcon from "@/components/icons/UserIcon";
-import { useQueryUpdate } from "@/services/hooks/clientHooks";
+import {
+  useFrontQueryUpdate,
+  useQueryUpdate,
+} from "@/services/hooks/clientHooks";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import LoginModal from "./LoginModal";
 
 interface PropsInterface {
-  userIsLoggedIn?: boolean;
+  userIsLoggedIn: boolean;
 }
 const UserAccountBtn = ({ userIsLoggedIn }: PropsInterface) => {
-  const setQuery = useQueryUpdate();
+  const setFrontQuery = useFrontQueryUpdate();
   const searchParams = useSearchParams();
-  const showLoginModal = searchParams.get("login");
+  const showLoginModal = searchParams.get("login") === "1";
+  
   const openLoginModal = () => {
-    setQuery({ login: 1 });
+    setFrontQuery({ login: 1 });
   };
+  
   return (
     <>
       {userIsLoggedIn ? (
@@ -39,7 +44,7 @@ const UserAccountBtn = ({ userIsLoggedIn }: PropsInterface) => {
               login
             </span>
           </button>
-          {showLoginModal && <LoginModal />}
+          {showLoginModal && <LoginModal showLoginModal={showLoginModal} />}
         </>
       )}
     </>

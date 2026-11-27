@@ -5,19 +5,31 @@ import OutlineCopyIcon from "@/components/icons/OutlineCopyIcon";
 import SubmitBtn from "@/components/btn/SubmitBtn";
 import TextareaInput from "@/components/inputs/TextareaInput";
 import { AddQuestionValidation } from "../../schema/ValidationSchema";
-import { useState } from "react";
-import { useQueryUpdate } from "@/services/hooks/clientHooks";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { QuestionInterface } from "@/services/types/ProductInterface";
+import { useFrontQueryUpdate } from "@/services/hooks/clientHooks";
 
 interface PropsInterface {
-  selectedQuestionId: string;
+  questions: QuestionInterface[];
 }
-const AddAnswerModal = ({ selectedQuestionId }: PropsInterface) => {
-  const setQuery = useQueryUpdate();
-  const [AddAnswerModalIsOpen, setAddAnswerModalIsOpen] = useState(true);
+const AddAnswerModal = ({ questions }: PropsInterface) => {
+  const params = useSearchParams();
+  const questionId = params.get("question");
+  const question = questions.find((q) => q.id == Number(questionId));
+  const [AddAnswerModalIsOpen, setAddAnswerModalIsOpen] = useState(false);
+  const setFrontQuery = useFrontQueryUpdate();
+
+  useEffect(() => {
+    if (!!questionId) {
+      setAddAnswerModalIsOpen(true);
+    }
+  }, [questionId]);
+
   const submitAnswer = (data: { description: string }) => {};
 
   const closeModal = () => {
-    setQuery({ question: null });
+    setFrontQuery({ question: null });
   };
   return (
     <BoxModalLayout isOpen={AddAnswerModalIsOpen} onClose={closeModal}>
@@ -27,12 +39,7 @@ const AddAnswerModal = ({ selectedQuestionId }: PropsInterface) => {
             Question Text:
           </h3>
           <p className="font-light text-xs leading-4.5 text-text-black">
-            Lorem Ipsum is a fictional text produced by the printing industry,
-            and used by graphic designers, printers and newspapers and magazines
-            in columns and rows as required. Lorem Ipsum is a fictional text
-            produced by the printing industry, and used by graphic designers,
-            printers and newspapers and magazines in columns and rows as
-            required.
+            {question?.body}
           </p>
         </div>
         <Formik
