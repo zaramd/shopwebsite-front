@@ -1,14 +1,16 @@
 import OutlineMinusSquare from "@/components/icons/OutlineMinusSquare";
+import { useField } from "formik";
 import { useState } from "react";
 
 const Cons = () => {
-  const [cons, setCons] = useState<any[]>([]);
+  const [field, , helper] = useField<string[]>("weaknesses");
+  const cons = field.value ?? [];
 
   const handleAddCons = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key !== "Enter") return;
     const value = e.currentTarget.value.trim();
     if (!value) return;
-    setCons((prev) => [...prev, value]);
+    helper.setValue([...cons, value]);
     e.currentTarget.value = "";
   };
   return (

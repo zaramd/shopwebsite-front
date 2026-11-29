@@ -1,14 +1,16 @@
 import AddSquareIcon from "@/components/icons/AddSquareIcon";
+import { useField } from "formik";
 import { useState } from "react";
 
 const Pros = () => {
-  const [pros, setPros] = useState<string[]>([]);
+  const [field, , helper] = useField<string[]>("strengths");
+  const pros = field.value ?? [];
 
   const handleAddPro = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key !== "Enter") return;
     const value = e.currentTarget.value.trim();
     if (!value) return;
-    setPros((prev) => [...prev, value]);
+    helper.setValue([...pros, value]);
     e.currentTarget.value = "";
   };
 

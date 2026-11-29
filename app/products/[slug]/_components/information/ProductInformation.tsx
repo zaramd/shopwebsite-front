@@ -57,6 +57,7 @@ const ProductInformation = async ({
               commentFilter={commentFilter}
               queries={queries}
               productId={product.id}
+              productBreadCrumb={product.bread_crumb}
             />
           </Suspense>
         )}

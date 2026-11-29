@@ -1,12 +1,12 @@
 import CloseCircleIcon from "@/components/icons/CloseCircleIcon";
 import LikeIcon from "@/components/icons/LikeIcon";
 import OutlineMinusSquare from "@/components/icons/OutlineMinusSquare";
-import { recomendType } from "@/services/types";
+import { RecommendType } from "@/services/types";
 
-const RecommendText = ({ recomend }: { recomend: recomendType }) => {
+const RecommendText = ({ recommend }: { recommend: RecommendType }) => {
   return (
     <>
-      {recomend === "recomended" && (
+      {recommend === "SUGGESTED" && (
         <div className="flex gap-1.5 items-center text-main-secondary">
           <LikeIcon />
           <span className="font-normal text-sm leading-[175%]">
@@ -14,7 +14,7 @@ const RecommendText = ({ recomend }: { recomend: recomendType }) => {
           </span>
         </div>
       )}
-      {recomend === "not_sure" && (
+      {recommend === "NOT_SURE" && (
         <div className="flex gap-1.5 items-center text-[#FB9600]">
           <OutlineMinusSquare />
           <span className="font-normal text-sm leading-[175%]">
@@ -22,7 +22,7 @@ const RecommendText = ({ recomend }: { recomend: recomendType }) => {
           </span>
         </div>
       )}
-      {recomend === "not" && (
+      {recommend === "NOT_SUGGESTED" && (
         <div className="flex gap-1.5 items-center text-[#FF0303]">
           <CloseCircleIcon />
           <span className="font-normal text-sm leading-[175%]">
