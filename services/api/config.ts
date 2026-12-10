@@ -23,7 +23,7 @@ const getAuthToken = async () => {
 };
 const getCartToken = async () => {
   const cookieStore = await cookies();
-  const token = cookieStore.get("user_cart_token")?.value;
+  const token = cookieStore.get("cartToken")?.value;
 
   return {
     cartToken: token ?? "",
@@ -90,7 +90,7 @@ async function baseFetch<T>(
     const { token } = await getAuthToken();
     (finalHeaders as Record<string, string>)["Authorization"] = token;
   }
-  if (requiresAuth) {
+  if (requiresCartToken) {
     const { cartToken } = await getCartToken();
     (finalHeaders as Record<string, string>)["user_cart_token"] = cartToken;
   }
@@ -120,16 +120,16 @@ async function baseFetch<T>(
 export const api = {
   get: <T>(endpoint: string, options?: FetchOptions) =>
     baseFetch<T>(endpoint, {
+      requiresCartToken: false,
       ...options,
       method: "GET",
-      requiresCartToken: true,
     }),
   post: <T>(endpoint: string, body?: unknown, options?: FetchOptions) =>
     baseFetch<T>(endpoint, {
+      requiresCartToken: false,
       ...options,
       method: "POST",
       body: JSON.stringify(body),
-      requiresCartToken: true,
     }),
   put: <T>(endpoint: string, body?: unknown, options?: FetchOptions) =>
     baseFetch<T>(endpoint, {
@@ -149,7 +149,11 @@ export const api = {
 
 export const authApi = {
   get: <T>(endpoint: string, options?: FetchOptions) =>
-    baseFetch<T>(endpoint, { ...options, method: "GET", requiresAuth: true }),
+    baseFetch<T>(endpoint, {
+      ...options,
+      method: "GET",
+      requiresAuth: true,
+    }),
   post: <T>(endpoint: string, body?: unknown, options?: FetchOptions) =>
     baseFetch<T>(endpoint, {
       ...options,

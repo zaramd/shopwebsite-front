@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import LoadingSpinIcon from "../icons/LoadingSpinIcon";
 
 type bgType = "primary" | "secondary" | "body" | "trinity";
 type widthType = "w-fit" | "w-full";
@@ -9,6 +10,8 @@ interface PropsInterface {
   bg?: bgType;
   pulse?: boolean;
   width?: widthType;
+  isLoading?: boolean;
+  disabled?: boolean;
 }
 const ActionBtn = ({
   label,
@@ -17,6 +20,8 @@ const ActionBtn = ({
   pulse,
   bg = "primary",
   width = "w-full",
+  isLoading,
+  disabled,
 }: PropsInterface) => {
   const primaryBg =
     "text-white bg-main-primary transition-all hover:bg-main-secondary hover:shadow-[inset_1px_1px_2px_0px_#233334A8,inset_-1px_-1px_2px_0px_#CCFBFF]";
@@ -30,9 +35,12 @@ const ActionBtn = ({
     <button
       type="button"
       onClick={onAction}
-      className={`${width} p-2.5 rounded-normal cursor-pointer ${bg == "primary" && primaryBg} ${bg == "secondary" && secondaryBg} 
+      disabled={isLoading || disabled}
+      className={`relative ${width} p-2.5 rounded-normal cursor-pointer disabled:cursor-not-allowed! ${bg == "primary" && primaryBg} ${bg == "secondary" && secondaryBg} 
         ${bg == "body" && bodyBg} ${bg === "trinity" && trinityBg}`}
     >
+      {isLoading && <LoadingSpinIcon className="text-gray-400" size={30} />}
+
       <div
         className={`flex gap-1.25 items-center justify-center ${!!pulse && "animate-pulse"}`}
       >

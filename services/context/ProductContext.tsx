@@ -11,6 +11,8 @@ type ProductItemContextType = {
   has_discount: boolean;
   price_prettified: string;
   discounted_prettified: string;
+  max_cart_qty: number;
+  stock: number;
 };
 
 type ProductContextValue = {

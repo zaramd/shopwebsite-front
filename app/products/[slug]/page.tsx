@@ -1,3 +1,4 @@
+"use server";
 import OutlineArrowRightIcon from "@/components/icons/OutlineArrowRightIcon";
 import Link from "next/link";
 import { Fragment } from "react/jsx-runtime";
@@ -45,6 +46,8 @@ const ProductPage = async ({ params, searchParams }: PropsInterface) => {
       has_discount: !!item.has_discount,
       price_prettified: item.price_prettified,
       discounted_prettified: item.discounted_prettified,
+      max_cart_qty: item.max_cart_qty,
+      stock: item.stock,
     };
   });
   const mainItem: ProductItemInterface | undefined =
@@ -53,6 +56,7 @@ const ProductPage = async ({ params, searchParams }: PropsInterface) => {
   const attributes = product?.attributes ?? [];
   const mainAttributes = attributes.filter((attr) => attr.is_main);
   console.log("product id", product.id);
+
   return (
     <ProductProvider
       productItems={productItemsContext}
