@@ -1,34 +1,52 @@
 "use client";
 import BoxModalLayout from "@/components/layout/modal/BoxModalLayout";
-import { Field, Form, Formik } from "formik";
+import { Form, Formik } from "formik";
 import OutlineCopyIcon from "@/components/icons/OutlineCopyIcon";
 import SubmitBtn from "@/components/btn/SubmitBtn";
 import TextareaInput from "@/components/inputs/TextareaInput";
 import { AddQuestionValidation } from "../../schema/ValidationSchema";
+import { useTransition } from "react";
+import {
+  StoreQuestionApi,
+  StoreQuestionInterface,
+} from "@/services/api/question/QuestionApi";
+import { showApiErrors } from "@/services/api/showApiErrors";
 
 interface PropsInterface {
   AddQuestionModalIsOpen: boolean;
   onClose: () => void;
   onSubmited: () => void;
+  productId: number;
 }
 const AddQuestionModal = ({
+  productId,
   AddQuestionModalIsOpen,
   onClose,
   onSubmited,
 }: PropsInterface) => {
-  const submitQuestion = (data: { description: string }) => {
-    onSubmited();
+  const [isPending, startTransition] = useTransition();
+
+  const submitQuestion = (data: StoreQuestionInterface) => {
+    startTransition(async () => {
+      const response = await StoreQuestionApi(data);
+      if (response.success) {
+        onSubmited();
+        return;
+      }
+      showApiErrors(response);
+    });
   };
   return (
     <BoxModalLayout isOpen={AddQuestionModalIsOpen} onClose={onClose}>
       <Formik
         initialValues={{
-          description: "",
+          body: "",
+          product_id: productId,
         }}
         validationSchema={AddQuestionValidation}
         onSubmit={(values) => submitQuestion(values)}
       >
-        {({ errors, touched }) => (
+        {() => (
           <Form className="flex flex-col gap-5 lg:w-121.25 h-full">
             <div className="grid gap-2.5 p-5 rounded-md bg-body">
               <div className="flex items-center justify-between">
@@ -42,18 +60,14 @@ const AddQuestionModal = ({
                   </span>
                 </button>
               </div>
-              <TextareaInput
-                name="description"
-                placeHolder="Question"
-                error={
-                  errors.description && touched.description
-                    ? errors.description
-                    : undefined
-                }
-              />
+              <TextareaInput name="body" placeHolder="Question" />
             </div>
             <div className="flex-1 flex items-end">
-              <SubmitBtn label="send Question" bg="secondary" />
+              <SubmitBtn
+                label="send Question"
+                bg="secondary"
+                isLoading={isPending}
+              />
             </div>
           </Form>
         )}

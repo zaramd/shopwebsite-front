@@ -20,3 +20,14 @@ export function useQueryUpdate() {
     [router, pathName, searchParams],
   );
 }
+
+export function useFrontQueryUpdate() {
+  return (updates: Record<string, string | number | null>, scroll = false) => {
+    const params = new URLSearchParams(window.location.search);
+    Object.entries(updates).forEach(([key, value]) => {
+      if (value == null || value === "") params.delete(key);
+      else params.set(key, String(value));
+    });
+    window.history.replaceState(null, "", `?${params}`);
+  };
+}

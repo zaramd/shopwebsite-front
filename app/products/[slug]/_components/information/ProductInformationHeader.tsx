@@ -1,6 +1,8 @@
 "use client";
 
-import { useQueryUpdate } from "@/services/hooks/clientHooks";
+import {
+  useFrontQueryUpdate,
+} from "@/services/hooks/clientHooks";
 import { ProductPageTabType } from "@/services/types/ProductInterface";
 import { useSearchParams } from "next/navigation";
 
@@ -10,7 +12,7 @@ const tabs: {
 }[] = [
   {
     title: "Full Specifications",
-    key: "attributes",
+    key: "",
   },
   {
     title: "Brief Introduction",
@@ -26,7 +28,7 @@ const tabs: {
   },
 ];
 const ProductInformationHeader = () => {
-  const setQuery = useQueryUpdate();
+  const setFrontQuery = useFrontQueryUpdate();
   const searchParams = useSearchParams();
   const selectedTab = searchParams.get("tab");
 
@@ -39,7 +41,7 @@ const ProductInformationHeader = () => {
           <button
             key={i}
             type="button"
-            onClick={() => setQuery({ tab: tab.key })}
+            onClick={() => setFrontQuery({ tab: tab.key })}
             className={`basis-1/9 p-2.5 rounded-sm ${isSelected ? "bg-main-trinity shadow-[inset_-1px_1px_2px_0_#233334A8,inset_1px_-1px_2px_0_#CCFBFF]" : "bg-text-white"}`}
           >
             <span

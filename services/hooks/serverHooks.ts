@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import "server-only";
 
 export function withQuery(
@@ -19,4 +20,17 @@ export function withQuery(
 
   const queries = params.toString();
   return queries ? `?${queries}` : "?";
+}
+
+export async function useIsLoggedIn() {
+  const cookieStore = await cookies();
+  const token = cookieStore.get("token")?.value;
+  // console.log(token);
+  return !!token;
+}
+export async function userHasCartToken() {
+  const cookieStore = await cookies();
+  const cartTolen = cookieStore.get("cartToken")?.value;
+  // console.log("cart token", cartTolen);
+  return !!cartTolen;
 }

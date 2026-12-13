@@ -6,8 +6,13 @@ import { useState } from "react";
 import CommentsApproveModal from "./CommentsApproveModal";
 import AddQuestionModal from "./AddQuestionModal";
 import AddCommentModal from "./AddCommentModal";
+import { BreadCrumbType } from "@/services/types/ProductInterface";
 
-const CommentAddBtns = () => {
+interface PropsInterface {
+  productId: number;
+  productBreadCrumb: BreadCrumbType[];
+}
+const CommentAddBtns = ({ productId, productBreadCrumb }: PropsInterface) => {
   const [addQuestionModalIsOpen, setAddQuestionModalIsOpen] = useState(false);
   const [addCommentModalIsOpen, setAddCommentModalIsOpen] = useState(false);
   const [approveModalIsOpen, setApproveModalIsOpen] = useState(false);
@@ -30,6 +35,7 @@ const CommentAddBtns = () => {
       />
       {/* Modals  */}
       <AddQuestionModal
+        productId={productId}
         AddQuestionModalIsOpen={addQuestionModalIsOpen}
         onClose={() => setAddQuestionModalIsOpen(false)}
         onSubmited={() => {
@@ -38,6 +44,8 @@ const CommentAddBtns = () => {
         }}
       />
       <AddCommentModal
+        productId={productId}
+        productBreadCrumb={productBreadCrumb}
         modalIsOpen={addCommentModalIsOpen}
         onClose={() => setAddCommentModalIsOpen(false)}
         onSubmited={() => {

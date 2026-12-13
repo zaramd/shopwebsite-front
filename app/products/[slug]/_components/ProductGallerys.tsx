@@ -1,6 +1,7 @@
 "use client";
 import CloseCircleIcon from "@/components/icons/CloseCircleIcon";
 import ModalLayout from "@/components/layout/modal/ModalLayout";
+import { useProductContext } from "@/services/context/ProductContext";
 import { MediaInterface } from "@/services/types";
 import { ProductItemInterface } from "@/services/types/ProductInterface";
 import Image from "next/image";
@@ -8,29 +9,23 @@ import { useEffect, useState } from "react";
 
 interface PropsInterface {
   productItems: ProductItemInterface[] | [];
-  mainItem?: ProductItemInterface;
   gallery: MediaInterface[] | [];
   ProductName: string;
-  selectedImage?: MediaInterface;
 }
-// TODO: make this component to server component
 const ProductGallerys = ({
   productItems,
-  mainItem,
   gallery,
   ProductName,
-  selectedImage,
 }: PropsInterface) => {
+  const { selectedProductItem } = useProductContext();
   const [galleryIsOpen, setGalleryIsOpen] = useState(false);
-  const [selectedFile, setSelectedFile] = useState(
-    selectedImage ?? mainItem?.media.main ?? null,
-  );
+  const [selectedFile, setSelectedFile] = useState(selectedProductItem.media);
   const mediaItems = productItems
     .map((item) => item.media.main)
     .concat(gallery);
   useEffect(
-    () => setSelectedFile(selectedImage ?? mainItem?.media.main ?? null),
-    [selectedImage],
+    () => setSelectedFile(selectedProductItem.media),
+    [selectedProductItem],
   );
   const openModal = () => {
     setGalleryIsOpen(true);
@@ -40,8 +35,8 @@ const ProductGallerys = ({
       <div className="flex flex-col-reverse gap-2.5 justify-center items-center md:flex-row md:justify-between">
         {/* Images  */}
         <div className="flex gap-1.25 md:flex-col">
-          {mediaItems.slice(0, 5).map((item, i) => {
-            const isLast = i == 4 || mediaItems.length - 1 == i;
+          {mediaItems.slice(0, 4).map((item, i) => {
+            const isLast = i == 3 || mediaItems.length - 1 == i;
             return (
               <button
                 onClick={() => {
@@ -50,7 +45,7 @@ const ProductGallerys = ({
                 }}
                 key={i}
                 type="button"
-                className={`relative w-21.25 h-21.25 rounded-[10px] p-1.5 border-2  
+                className={`relative w-20 h-20 md:w-21.25 md:h-21.25 rounded-[10px] p-1.5 border-2  
                 ${item.id === selectedFile?.id ? "border-main-secondary" : "border-body"}`}
               >
                 <div className="relative w-full h-full">

@@ -1,6 +1,6 @@
 "use server";
 import { cookies } from "next/headers";
-import { authApi } from "../config";
+import { api, authApi } from "../config";
 import {
   CodeCheckInterface,
   MobileCheckInterface,
@@ -11,7 +11,7 @@ const prefix = "/auth";
 
 export const mobileCheckApi = async (data: { mobile_number: number }) => {
   return safeAction(async () => {
-    const response = await authApi.post<MobileCheckInterface>(
+    const response = await api.post<MobileCheckInterface>(
       `${prefix}/mobile/check`,
       data,
     );
@@ -21,16 +21,19 @@ export const mobileCheckApi = async (data: { mobile_number: number }) => {
 };
 
 export const mobileCodeCheckApi = async (data: {
-  mobile_number:number;
+  mobile_number: number;
   otp: number;
 }) => {
   return safeAction(async () => {
-    const response = await authApi.post<CodeCheckInterface>(
+    const response = await api.post<CodeCheckInterface>(
       `${prefix}/otp/check`,
       data,
+      { requiresCartToken: true },
     );
     // TODO: turn secure to true on for server
-    (await cookies()).set("token", response.data.access_token, {
+    const cookieStore = await cookies();
+
+    cookieStore.set("token", response.data.access_token, {
       httpOnly: true,
       secure: false,
       sameSite: "lax",
@@ -41,7 +44,7 @@ export const mobileCodeCheckApi = async (data: {
 };
 export const resendCodeApi = async (data: { mobile_number: number }) => {
   return safeAction(async () => {
-    const response = await authApi.post<MobileCheckInterface>(
+    const response = await api.post<MobileCheckInterface>(
       `${prefix}/otp/check`,
       data,
     );
@@ -53,4 +56,5 @@ export const resendCodeApi = async (data: { mobile_number: number }) => {
 export const logoutApi = async () => {
   const cookieStore = await cookies();
   cookieStore.delete("token");
+  cookieStore.delete("cartToken");
 };

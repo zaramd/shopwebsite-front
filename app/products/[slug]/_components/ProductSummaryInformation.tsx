@@ -1,27 +1,20 @@
 import OutlineColorsSquare from "@/components/icons/OutlineColorsSquare";
-import TickIcon from "@/components/icons/TickIcon";
 import { getAttributeValue } from "@/services/helpers";
-import { withQuery } from "@/services/hooks/serverHooks";
-import { SearchParamsType } from "@/services/types";
 import {
   ProductAttributeInterface,
   ProductItemInterface,
 } from "@/services/types/ProductInterface";
 import Image from "next/image";
-import Link from "next/link";
+import ColorItems from "./ColorItems";
 
 interface PropsInterface {
-  selectedItem?: ProductItemInterface;
   productItems: ProductItemInterface[] | [];
   ProductName: string;
-  queries: SearchParamsType;
   mainAttributes: ProductAttributeInterface[] | [];
 }
 const ProductSummaryInformation = ({
-  selectedItem,
   productItems,
   ProductName,
-  queries,
   mainAttributes,
 }: PropsInterface) => {
   return (
@@ -35,30 +28,7 @@ const ProductSummaryInformation = ({
           </span>
         </div>
         {/* Colors Section  */}
-        <div className="flex gap-2.5 items-center flex-wrap py-1.5">
-          {productItems.map((item) => (
-            <Link
-              key={item.id}
-              href={withQuery(queries, { color: item.id })}
-              scroll={false}
-              className={`relative w-8.5 h-8.5 rounded-[10px] border-2 overflow-hidden
-                 ${item.id == selectedItem?.id ? "border-main-secondary" : " border-body "}`}
-            >
-              {item.id == selectedItem?.id && (
-                <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-text-white">
-                  <TickIcon />
-                </span>
-              )}
-              <Image
-                src={item.color.media.icon.file}
-                width={34}
-                height={34}
-                alt={`${ProductName} ${item.color.media.icon.name}`}
-                className="w-full h-auto object-contain"
-              />
-            </Link>
-          ))}
-        </div>
+        <ColorItems productItems={productItems} ProductName={ProductName} />
       </div>
       {/* Attribute Section  */}
       <div className="flex-1 rounded-normal p-2.5 bg-white">

@@ -1,5 +1,8 @@
 import OutlineFilterIcon from "@/components/icons/OutlineFilterIcon";
-import { CommentFilterType } from "@/services/types/ProductInterface";
+import {
+  BreadCrumbType,
+  CommentFilterType,
+} from "@/services/types/ProductInterface";
 import { SearchParamsType } from "@/services/types";
 import CommentFilterInput from "./CommentFilterInput";
 import CommentAddBtns from "./CommentAddBtns";
@@ -10,12 +13,14 @@ import { Suspense } from "react";
 interface PropsInterface {
   commentFilter: CommentFilterType;
   queries: SearchParamsType;
-  productId?: number;
+  productId: number;
+  productBreadCrumb: BreadCrumbType[];
 }
 const CommentsSection = ({
   commentFilter,
   queries,
   productId,
+  productBreadCrumb,
 }: PropsInterface) => {
   return (
     <>
@@ -29,7 +34,7 @@ const CommentsSection = ({
           </span>
           <CommentFilterInput queries={queries} commentFilter={commentFilter} />
         </div>
-        <CommentAddBtns />
+        <CommentAddBtns productId={productId} productBreadCrumb={productBreadCrumb} />
       </div>
       <div className="relative w-full bg-body rounded-md p-5 pt-15 overflow-hidden">
         <div className="absolute z-1 top-[-1%] left-[-2%] rounded-[40px] pb-1.25 pt-5 pr-5 pl-10 bg-main-secondary">

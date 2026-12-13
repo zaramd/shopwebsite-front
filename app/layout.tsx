@@ -5,6 +5,7 @@ import FooterComponent from "@/components/layout/FooterComponent";
 import type { Viewport } from "next";
 import { jost, audioWide } from "@/config/fonts";
 import { Toaster } from "sonner";
+import { CartProvider } from "@/services/context/CartContext";
 
 export const metadata: Metadata = {
   title: "shop",
@@ -24,12 +25,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${audioWide.variable} ${jost.variable} h-full antialiased motion-safe:scroll-smooth`}
     >
       <body className="font-jost antialiased min-h-dvh flex flex-col">
-        <HeaderComponent />
-        <div className="min-h-[69.9vh] overflow-y-auto motion-safe:scroll-smooth">
-          {children}
-        </div>
+        <CartProvider>
+          <HeaderComponent />
+          <div className="flex-1 overflow-y-auto motion-safe:scroll-smooth md:mt-17">
+            {children}
+          </div>
+        </CartProvider>
         <FooterComponent />
-        <Toaster position="top-right" richColors/>
+        <Toaster position="top-right" richColors />
       </body>
     </html>
   );

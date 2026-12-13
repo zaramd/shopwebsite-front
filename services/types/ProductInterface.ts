@@ -39,14 +39,14 @@ interface SpecialInterface {
 export type DiscountType = "NONE" | "PERCENT" | "AMOUNT";
 
 export type ProductPageTabType =
-  | "attributes"
+  | ""
   | "brief"
   | "articles"
   | "comments";
 
 export type CommentFilterType = "comments" | "questions";
 
-export type breadCrumbTyp = {
+export type BreadCrumbType = {
   name: string;
   type: string;
   link: string;
@@ -126,7 +126,7 @@ export interface ProductInterface {
   slug: string;
   name_en: string;
   review: string;
-  bread_crumb: breadCrumbTyp[];
+  bread_crumb: BreadCrumbType[];
   club_is_active: BackBoolean;
   point_amount: number;
   visit_count: number;

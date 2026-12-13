@@ -1,3 +1,4 @@
+import { useCartContext } from "@/services/context/CartContext";
 import { MobileMenueInterface } from "@/services/types";
 import { useLinkStatus } from "next/link";
 
@@ -7,6 +8,7 @@ interface PropsInterface {
 }
 const NavLinkInner = ({ isActive, navLinkItem }: PropsInterface) => {
   const { pending } = useLinkStatus();
+  const { checkout } = useCartContext();
   return (
     <>
       <div
@@ -14,12 +16,12 @@ const NavLinkInner = ({ isActive, navLinkItem }: PropsInterface) => {
       >
         {!isActive && !pending && navLinkItem.icon}
         {(isActive || pending) && navLinkItem.activeIcon}
-        {navLinkItem.hasNumber && (
+        {navLinkItem.hasNumber && !!checkout?.total_items_count && (
           <span
             className="absolute bottom-0 right-0 translate-y-[40%] translate-x-[50%] bg-alert-red rounded-xs font-semibold text-[6px] 
               leading-[190%] text-white px-1 border border-white overflow-hidden"
           >
-            {/* TODO: Implement cart items count  */}2
+            {checkout?.total_items_count}
           </span>
         )}
       </div>

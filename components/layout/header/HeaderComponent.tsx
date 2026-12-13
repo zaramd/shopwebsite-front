@@ -16,7 +16,7 @@ import Logo from "../Logo";
 import ScaleTwoIcon from "../../icons/ScaleTwoIcon";
 import UserAccountBtn from "./UserAccountBtn";
 import { Suspense } from "react";
-import { cookies } from "next/headers";
+import { useIsLoggedIn } from "@/services/hooks/serverHooks";
 
 const menuItems = [
   {
@@ -36,77 +36,77 @@ const menuItems = [
     to: "/",
   },
 ];
+const navLinkItems: MobileMenueInterface[] = [
+  {
+    exact: true,
+    title: "Home",
+    isSpecial: false,
+    hasNumber: false,
+    icon: <HomeStrokeIcon />,
+    activeIcon: <HomeFilledIcon />,
+    href: "/",
+  },
+  {
+    exact: false,
+    title: "categories",
+    isSpecial: false,
+    hasNumber: false,
+    icon: <CategoriesStrokeIcon />,
+    activeIcon: <CategoriesFilledIcon />,
+    href: "/categories",
+  },
+  {
+    exact: false,
+    title: "sales",
+    isSpecial: true,
+    hasNumber: false,
+    icon: <SaleStrokeIcon />,
+    activeIcon: <SaleStrokeIcon />,
+    href: "/sales",
+  },
+  {
+    exact: false,
+    title: "Cart",
+    isSpecial: false,
+    hasNumber: true,
+    icon: <BasketFilledStroke />,
+    activeIcon: <BasketFilledStroke />,
+    href: "/cart",
+  },
+  {
+    exact: false,
+    title: "Profile",
+    isSpecial: false,
+    hasNumber: false,
+    icon: <UserStrokeIcon />,
+    activeIcon: <UserFilledIcon />,
+    href: "/profile",
+  },
+];
 const HeaderComponent = async () => {
-  const cookieStore = await cookies();
-  const userToken = cookieStore.get("token")?.value;
-  const userIsLoggedIn = !!userToken;
+  const userLoggedIn = await useIsLoggedIn();
 
-  const navLinkItems: MobileMenueInterface[] = [
-    {
-      exact: true,
-      title: "Home",
-      isSpecial: false,
-      hasNumber: false,
-      icon: <HomeStrokeIcon />,
-      activeIcon: <HomeFilledIcon />,
-      href: "/",
-    },
-    {
-      exact: false,
-      title: "categories",
-      isSpecial: false,
-      hasNumber: false,
-      icon: <CategoriesStrokeIcon />,
-      activeIcon: <CategoriesFilledIcon />,
-      href: "/categories",
-    },
-    {
-      exact: false,
-      title: "sales",
-      isSpecial: true,
-      hasNumber: false,
-      icon: <SaleStrokeIcon />,
-      activeIcon: <SaleStrokeIcon />,
-      href: "/sales",
-    },
-    {
-      exact: false,
-      title: "Cart",
-      isSpecial: false,
-      hasNumber: true,
-      icon: <BasketFilledStroke />,
-      activeIcon: <BasketFilledStroke />,
-      href: "/cart",
-    },
-    {
-      exact: false,
-      title: "Profile",
-      isSpecial: false,
-      hasNumber: false,
-      icon: <UserStrokeIcon />,
-      activeIcon: <UserFilledIcon />,
-      href: "/profile",
-    },
-  ];
   return (
     <header className="relative">
       {/* Mobile Header */}
-      <div className="w-full md:hidden absolute left-[50%] bottom-0 z-10 translate-y-full translate-x-[-50%]">
-        <div className="pt-5 w-full bg-main-primary"></div>
-        <HeaderSearch />
+      <div className="fixed top-0 w-full z-12">
+        <div className="w-full md:hidden absolute left-[50%] bottom-0 z-10 translate-y-full translate-x-[-50%]">
+          <div className="pt-5 w-full bg-main-primary"></div>
+          <HeaderSearch />
+        </div>
       </div>
 
       {/* Menu in mobile */}
       <div className="fixed bottom-0 inset-x-0 z-11 w-full bg-white shadow-[0px_-1px_4px_0px_#0000001F] md:hidden">
         <div className="grid grid-cols-5 ">
           {navLinkItems.map((item, i) => (
-            <NavLink key={i} navLinkItem={item} />
+            <NavLink key={i} navLinkItem={item} userLoggedIn={userLoggedIn} />
           ))}
         </div>
       </div>
 
       {/*  Desktop Header  */}
-      <div className="hidden md:grid">
+      <div className="hidden md:grid fixed top-0 left-0 z-12 w-full">
         <div className="bg-main-primary py-3 shadow-[0_5px_20px_0px_#00000080]">
           <div className="container flex items-center justify-between ">
             <Logo />
@@ -139,7 +139,7 @@ const HeaderComponent = async () => {
               </div>
               {/* User Account Part */}
               <Suspense fallback={<div>loading....</div>}>
-                <UserAccountBtn userIsLoggedIn={userIsLoggedIn} />
+                <UserAccountBtn userIsLoggedIn={userLoggedIn} />
               </Suspense>
             </div>
           </div>

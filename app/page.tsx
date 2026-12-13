@@ -12,23 +12,23 @@ export default async function Home() {
     <div className="flex flex-col content-start">
       {homeItems.map((homeItem, i) => (
         <Fragment key={i}>
-          {homeItem.type == "HOME_SLIDER" && homeItem.data.items.length && (
+          {homeItem.type === "HOME_SLIDER" && homeItem.data.items.length && (
             <HomeSlider homeSliderData={homeItem} />
           )}
-          {homeItem.type == "FEATURES" && homeItem.data.length && (
+          {homeItem.type === "FEATURES" && homeItem.data.length && (
             <Features featureItems={homeItem} />
           )}
-          {homeItem.type == "SPECIAL_SALE" && homeItem.data.length && (
+          {homeItem.type === "SPECIAL_SALE" && homeItem.data.length && (
             <SpecialSales products={homeItem.data} />
           )}
-          {homeItem.type == "CATEGORY_GROUP" &&
+          {homeItem.type === "CATEGORY_GROUP" &&
             homeItem.data.categories.length && (
               <Categories categories={homeItem.data.categories} />
             )}
-          {homeItem.type == "MOST_SOLD" && homeItem.data.length && (
-            <ProductSlider title=" Best Sellers" products={homeItem.data} />
-          )}
-          {homeItem.type == "MOST_VIEWED" && (
+            {homeItem.type === "MOST_SOLD" && !!homeItem.data.length && (
+              <ProductSlider title=" Best Sellers" products={homeItem.data} />
+            )}
+          {homeItem.type === "MOST_VIEWED" && (
             <ProductSlider title="Most Viewed" products={homeItem.data} />
           )}
 

@@ -10,7 +10,7 @@ const CategoryCard = ({ category }: PropsInterface) => {
   const mainImage = category.media.filter((m) => m.pivot.type == "MAIN")[0];
   return (
     <Link
-      href={`categories/${category.slug}`}
+      href={`category/${category.slug}`}
       className="flex flex-col gap-2.5 p-5 items-center justify-center rounded-lg border border-body bg-white transition-shadow hover:shadow-2xl"
     >
       <div className="relative shrink-0 w-full h-20 md:h-31.75 pt-2.5">

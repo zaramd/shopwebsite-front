@@ -6,10 +6,8 @@ import OutlineMessageThreeIcon from "@/components/icons/OutlineMessageThreeIcon"
 import OutlineMinusSquare from "@/components/icons/OutlineMinusSquare";
 import BoxModalLayout from "@/components/layout/modal/BoxModalLayout";
 import { Form, Formik } from "formik";
-import { AddCommentValidation } from "../../schema/ValidationSchema";
-import { useState } from "react";
-import OutlineStarIcon from "@/components/icons/OutlineStarIcon";
-import FilledStarIcon from "@/components/icons/FilledStarIcon";
+import { StoreCommentValidation } from "../../schema/ValidationSchema";
+import { useTransition } from "react";
 import RecomendationInput from "./RecomendationInput";
 import { Input } from "@/components/inputs/Input";
 import CommentUploadInput from "./CommentUploadInput";
@@ -17,33 +15,56 @@ import Pros from "./Pros";
 import Cons from "./Cons";
 import OutlineCopyIcon from "@/components/icons/OutlineCopyIcon";
 import TextareaInput from "@/components/inputs/TextareaInput";
+import { StoreCommentInterface } from "@/services/types";
+import AddRateScore from "./AddRateScore";
+import { BreadCrumbType } from "@/services/types/ProductInterface";
+import { StoreCommentApi } from "@/services/api/comment/CommentApi";
+import { showApiErrors } from "@/services/api/showApiErrors";
 
 interface PropsInterface {
+  productId: number;
+  productBreadCrumb: BreadCrumbType[];
   modalIsOpen: boolean;
   onClose: () => void;
   onSubmited: () => void;
 }
 
 const AddCommentModal = ({
+  productId,
+  productBreadCrumb,
   modalIsOpen,
   onClose,
   onSubmited,
 }: PropsInterface) => {
-  const [rateScore, setRateScore] = useState(0);
+  const [isPending, startTransaction] = useTransition();
 
-  const submitComment = (values: { star: number }) => {};
-
+  const submitComment = (data: StoreCommentInterface) => {
+    startTransaction(async () => {
+      const response = await StoreCommentApi(data);
+      if (response.success) {
+        onSubmited();
+      }
+      showApiErrors(response);
+    });
+  };
+  
   return (
     <BoxModalLayout isOpen={modalIsOpen} onClose={onClose}>
-      <Formik
+      <Formik<StoreCommentInterface>
         initialValues={{
-          star: 0,
-          description: "",
+          product_id: productId,
+          rate: 0,
+          title: "",
+          body: "",
+          offer: "SUGGESTED",
+          weaknesses: [],
+          strengths: [],
+          media_ids: [],
         }}
-        validationSchema={AddCommentValidation}
+        validationSchema={StoreCommentValidation}
         onSubmit={(values) => submitComment(values)}
       >
-        {({ errors, touched }) => {
+        {() => {
           return (
             <Form className="w-full lg:w-232.25 grid gap-7.5">
               {/* Header Section  */}
@@ -61,36 +82,25 @@ const AddCommentModal = ({
                     </span>
                   </div>
                   {/* Rate Section */}
-                  <div className="flex gap-2.5 items-center justify-center rounded-sm p-2 bg-main-trinity rounded-tr-2xl">
-                    {Array.from({ length: 5 }, (_, i) => (
-                      <button
-                        type="button"
-                        onClick={() => setRateScore(i)}
-                        key={i}
-                      >
-                        {i <= rateScore ? (
-                          <FilledStarIcon />
-                        ) : (
-                          <OutlineStarIcon />
-                        )}
-                      </button>
-                    ))}
-                  </div>
+                  <AddRateScore />
                 </div>
                 {/* Breadcrump Section  */}
                 <div className="flex">
-                  {Array.from({ length: 3 }, (_, i) => (
-                    <div key={i}>
-                      <span className="font-normal text-sm leading-5.25 text-text-black">
-                        mobile
-                      </span>
-                      {i !== 2 && (
+                  {productBreadCrumb.map((item, i) => {
+                    const isLast = productBreadCrumb.length - 1 == i;
+                    return (
+                      <div key={i}>
                         <span className="font-normal text-sm leading-5.25 text-text-black">
-                          \
+                          {item.name}
                         </span>
-                      )}
-                    </div>
-                  ))}
+                        {!isLast && (
+                          <span className="font-normal text-sm leading-5.25 text-text-black px-0.5">
+                            \
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
                 {/* Recomendation Section  */}
                 <RecomendationInput />
@@ -129,15 +139,7 @@ const AddCommentModal = ({
                       </span>
                     </button>
                   </div>
-                  <TextareaInput
-                    name="description"
-                    placeHolder="description"
-                    error={
-                      errors.description && touched.description
-                        ? errors.description
-                        : undefined
-                    }
-                  />
+                  <TextareaInput name="body" placeHolder="description" />
                 </div>
               </div>
               {/* Submit Section  */}
@@ -159,6 +161,7 @@ const AddCommentModal = ({
                       bg="primary"
                       label="submit"
                       icon={<AddSquareIcon />}
+                      isLoading={isPending}
                     />
                   </div>
                 </div>

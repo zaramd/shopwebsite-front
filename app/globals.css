@@ -39,6 +39,15 @@
   --breakpoint-md: 48rem; /* 768px*/
   --breakpoint-lg: 80rem; /* 1280px */
   --breakpoint-xl: 96rem; /* 1536px */
+  --animate-fade-in: fade-in 500ms ease-out;
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
 }
 @layer base {
   h1 {

@@ -59,7 +59,7 @@ const CommentCard = ({ comment }: PropsInterface) => {
             {formatedDate}
           </span>
         </div>
-        <RecommendText recomend={"recomended"} />
+        <RecommendText recommend={comment.offer} />
         {/* Pros & cons Section */}
         <div className="grid gap-5 grid-cols-2 items-start">
           <div className="flex flex-col content-start gap-2.5 p-2.5 rounded-lg">

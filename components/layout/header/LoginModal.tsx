@@ -1,4 +1,7 @@
-import { useQueryUpdate } from "@/services/hooks/clientHooks";
+import {
+  useFrontQueryUpdate,
+  useQueryUpdate,
+} from "@/services/hooks/clientHooks";
 import BoxModalLayout from "../modal/BoxModalLayout";
 import { useState } from "react";
 import { Field, Form, Formik } from "formik";
@@ -18,23 +21,31 @@ import {
   resendCodeApi,
 } from "@/services/api/auth/AuthApi";
 import { showApiErrors } from "@/services/api/showApiErrors";
-
-const LoginModal = () => {
+import { useRouter, useSearchParams } from "next/navigation";
+interface PropsInterface {
+  showLoginModal: boolean;
+}
+const LoginModal = ({ showLoginModal }: PropsInterface) => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const setQuery = useQueryUpdate();
-  const [loginModal, setLoginModal] = useState(true);
+  const setFrontQuery = useFrontQueryUpdate();
   const [showMobileSection, setShowMobileSection] = useState(true);
   const [mobile, setMobile] = useState<string | number>("");
   const [countDownTarget, setCountDownTarget] = useState(0);
   const [isResendActive, setIsResendActive] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const closeModal = () => {
-    setQuery({ login: null });
+    setFrontQuery({ login: null });
   };
 
   const handleLogin = async (data: { mobile_number: string }) => {
+    setIsLoading(true);
     const response = await mobileCheckApi({
       mobile_number: Number(data.mobile_number),
     });
+    setIsLoading(false);
     if (response.success) {
       setShowMobileSection(false);
       setMobile(response.data.mobile_number);
@@ -45,18 +56,28 @@ const LoginModal = () => {
   };
 
   const handleCodeVerification = async (data: { code: string | number }) => {
+    setIsLoading(true);
     const response = await mobileCodeCheckApi({
       mobile_number: Number(mobile),
       otp: Number(data.code),
     });
+    setIsLoading(false);
     if (response.success) {
-      closeModal();
+      setQuery({ login: null });
+
+      const nextPath = searchParams.get("next");
+      if (nextPath && nextPath.startsWith("/") && !nextPath.startsWith("//")) {
+        router.replace(nextPath);
+        router.refresh();
+      }
     }
     showApiErrors(response);
   };
 
   const handleResend = async () => {
+    setIsLoading(true);
     const response = await resendCodeApi({ mobile_number: Number(mobile) });
+    setIsLoading(false);
     if (response.success) {
       setCountDownTarget(Date.now() + 2 * 60 * 1000);
       setIsResendActive(false);
@@ -65,8 +86,8 @@ const LoginModal = () => {
   };
 
   return (
-    <BoxModalLayout isOpen={loginModal} onClose={closeModal} bg="bg-body">
-      <div className="flex flex-col gap-5 lg:w-121.25 h-full">
+    <BoxModalLayout isOpen={showLoginModal} onClose={closeModal} bg="bg-body">
+      <div className="flex flex-col gap-5 lg:w-121.25 md:h-full">
         <div className="w-full flex justify-center">
           <Logo />
         </div>
@@ -111,7 +132,11 @@ const LoginModal = () => {
                     </div>
                   </div>
                   <div className="flex-1 flex items-end">
-                    <SubmitBtn label="continue" bg="secondary" />
+                    <SubmitBtn
+                      label="continue"
+                      bg="secondary"
+                      isLoading={isLoading}
+                    />
                   </div>
                 </Form>
               )}
@@ -167,7 +192,11 @@ const LoginModal = () => {
                     </div>
                   </div>
                   <div className="flex-1 flex items-end">
-                    <SubmitBtn label="confirm code" bg="secondary" />
+                    <SubmitBtn
+                      label="confirm code"
+                      bg="secondary"
+                      isLoading={isLoading}
+                    />
                   </div>
                 </Form>
               )}

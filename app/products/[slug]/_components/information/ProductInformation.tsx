@@ -1,25 +1,23 @@
 import {
   CommentFilterType,
   ProductInterface,
-  ProductPageTabType,
 } from "@/services/types/ProductInterface";
 import ProductInformationHeader from "./ProductInformationHeader";
-import ProductAttributes from "./attributes/ProductAttributes";
-import Introduction from "./Introduction";
+import ProductAttributes from "../attributes/ProductAttributes";
+import Introduction from "../Introduction";
 import { SearchParamsType } from "@/services/types";
-import Articles from "./articles/Articles";
+import Articles from "../articles/Articles";
 import { Suspense } from "react";
-import CommentsSection from "./comments/CommentsSection";
+import CommentsSection from "../comments/CommentsSection";
+import ProductTabWrapper from "./ProductTabWrapper";
 
 interface PropsInterface {
-  tab: ProductPageTabType;
   commentFilter: CommentFilterType;
   queries: SearchParamsType;
   product: ProductInterface | undefined;
 }
 
 const ProductInformation = async ({
-  tab,
   commentFilter,
   queries,
   product,
@@ -28,15 +26,14 @@ const ProductInformation = async ({
 
   return (
     <div className="flex flex-col gap-5 px-2 md:px-5">
-      {/* TODO: Add loading state for each section */}
-      <Suspense fallback={<div>loading...</div>}>
-        <ProductInformationHeader />
-      </Suspense>
-      {tab == "attributes" && (
+      <ProductInformationHeader />
+      <ProductTabWrapper tabValue="">
         <ProductAttributes attributes={attributes} product={product} />
-      )}
-      {tab == "brief" && <Introduction review={product?.review} />}
-      {tab == "articles" && (
+      </ProductTabWrapper>
+      <ProductTabWrapper tabValue="brief">
+        <Introduction review={product?.review} />
+      </ProductTabWrapper>
+      <ProductTabWrapper tabValue="articles">
         <div className="relative w-full bg-body rounded-md p-5 pt-15 overflow-hidden">
           <div className="absolute z-1 top-[-1%] left-[-2%] rounded-[40px] pb-1.25 pt-5 pr-5 pl-10 bg-main-secondary">
             <span className="font-medium text-lg leading-[100%] text-body">
@@ -52,14 +49,19 @@ const ProductInformation = async ({
             )}
           </div>
         </div>
-      )}
-      {tab == "comments" && (
-        <CommentsSection
-          commentFilter={commentFilter}
-          queries={queries}
-          productId={product?.id}
-        />
-      )}
+      </ProductTabWrapper>
+      <ProductTabWrapper tabValue="comments">
+        {!!product?.id && (
+          <Suspense fallback={<div>loading...</div>}>
+            <CommentsSection
+              commentFilter={commentFilter}
+              queries={queries}
+              productId={product.id}
+              productBreadCrumb={product.bread_crumb}
+            />
+          </Suspense>
+        )}
+      </ProductTabWrapper>
     </div>
   );
 };
