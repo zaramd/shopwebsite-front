@@ -31,3 +31,7 @@ export const LoginCodeValidation = Yup.object({
     .min(6, "The OTP code should be 6 characters.")
     .required("OTP code is required."),
 });
+
+export const CartCheckoutValidation = Yup.object({
+  description: Yup.string(),
+});

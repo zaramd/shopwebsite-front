@@ -6,7 +6,7 @@ import type { NextRequest } from "next/server";
 const protectedPaths = ["/dashboard", "/profile", "/orders"];
 
 //public path
-const publicPaths = ["/login", "/register", "/forgot-password"];
+const publicPaths = ["/login", "/register", "/forgot-password","/cart"];
 
 export function proxy(request: NextRequest) {
   const token = request.cookies.get("token")?.value;
@@ -27,10 +27,10 @@ export function proxy(request: NextRequest) {
   }
 
   // If the user is logged in but tries to access the login page, redirect to dashboard
-  const isPublicPath = publicPaths.some((path) => pathname.startsWith(path));
-  if (isPublicPath && token) {
-    return NextResponse.redirect(new URL("/dashboard", request.url));
-  }
+  // const isPublicPath = publicPaths.some((path) => pathname.startsWith(path));
+  // if (isPublicPath && token) {
+  //   return NextResponse.redirect(new URL("/dashboard", request.url));
+  // }
 
   return NextResponse.next();
 }

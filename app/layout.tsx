@@ -27,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="font-jost antialiased min-h-dvh flex flex-col">
         <CartProvider>
           <HeaderComponent />
-          <div className="min-h-[69.9vh] overflow-y-auto motion-safe:scroll-smooth">
+          <div className="flex-1 overflow-y-auto motion-safe:scroll-smooth md:mt-17">
             {children}
           </div>
         </CartProvider>

@@ -18,13 +18,18 @@ const NavLink = ({ navLinkItem, userLoggedIn }: PropsInterface) => {
       : pathName === navLinkItem.href ||
         pathName.startsWith(`${navLinkItem.href}/`);
   if (navLinkItem.href == "/profile")
-    return <ProfileLink isActive={isActive} navLinkItem={navLinkItem} userLoggedIn={userLoggedIn} />;
+    return (
+      <ProfileLink
+        isActive={isActive}
+        navLinkItem={navLinkItem}
+        userLoggedIn={userLoggedIn}
+      />
+    );
   else
     return (
       <>
         {!navLinkItem.isSpecial ? (
           <SafeLink
-            disabled={navLinkItem.href == "/cart" && !userLoggedIn}
             href={navLinkItem.href}
             className={`flex flex-col items-center justify-center gap-0.5 text-text-black py-2.5 px-5 transition-colors`}
           >

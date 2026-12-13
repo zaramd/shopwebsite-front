@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  allowedDevOrigins: ["192.168.101.203"],
+  allowedDevOrigins: ["192.168.101.205"],
   images: {
     // TODO : remove, dangerouslyAllowLocalIP by production
     dangerouslyAllowLocalIP: true,
@@ -14,6 +14,11 @@ const nextConfig: NextConfig = {
         pathname: "/storage/**",
       },
     ],
+  },
+  experimental: {
+    serverActions: {
+      bodySizeLimit: "100mb",
+    },
   },
 };
 

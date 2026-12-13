@@ -89,9 +89,11 @@ const HeaderComponent = async () => {
   return (
     <header className="relative">
       {/* Mobile Header */}
-      <div className="w-full md:hidden absolute left-[50%] bottom-0 z-10 translate-y-full translate-x-[-50%]">
-        <div className="pt-5 w-full bg-main-primary"></div>
-        <HeaderSearch />
+      <div className="fixed top-0 w-full z-12">
+        <div className="w-full md:hidden absolute left-[50%] bottom-0 z-10 translate-y-full translate-x-[-50%]">
+          <div className="pt-5 w-full bg-main-primary"></div>
+          <HeaderSearch />
+        </div>
       </div>
 
       {/* Menu in mobile */}
@@ -104,7 +106,7 @@ const HeaderComponent = async () => {
       </div>
 
       {/*  Desktop Header  */}
-      <div className="hidden md:grid">
+      <div className="hidden md:grid fixed top-0 left-0 z-12 w-full">
         <div className="bg-main-primary py-3 shadow-[0_5px_20px_0px_#00000080]">
           <div className="container flex items-center justify-between ">
             <Logo />

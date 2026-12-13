@@ -8,44 +8,69 @@ import {
 } from "react";
 import { addToCartApi, getCartsApi } from "../api/cart/CartApi";
 import { showApiErrors } from "../api/showApiErrors";
+import {
+  AddToCartDataInterface,
+  CartInterface,
+  CheckoutInterface,
+} from "../types/CartInterface";
 
 type CartContextType = {
+  isPending: boolean;
   carts: CartInterface[];
   checkout: CheckoutInterface | null;
   addToCart: (data: AddToCartDataInterface) => Promise<boolean>;
+  emptyCart: () => void;
 };
 
 const CartContext = createContext<CartContextType | null>(null);
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [carts, setCarts] = useState<CartInterface[]>([]);
-  const [checkout, setcheckout] = useState<CheckoutInterface | null>(null);
+  const [isPending, setIsLoading] = useState<boolean>(true);
+  const [checkout, setCheckout] = useState<CheckoutInterface | null>(null);
 
   useEffect(() => {
     getCarts();
   }, []);
 
+  const applyCartResponse = (data: {
+    carts: CartInterface[];
+    checkout: CheckoutInterface;
+  }) => {
+    setCarts(data.carts);
+    setCheckout(data.checkout);
+  };
+  const emptyCart = () => {
+    setCarts([]);
+    setCheckout(null);
+  };
   const getCarts = async () => {
+    setIsLoading(true);
     const response = await getCartsApi();
     if (response.success) {
-      setCarts(response.data.carts);
-      setcheckout(response.data.checkout);
+      applyCartResponse(response.data);
     }
+    setIsLoading(false);
   };
 
   const addToCart = async (data: AddToCartDataInterface) => {
-    const response = await addToCartApi(data);
-    if (response.success) {
-      setCarts(response.data.carts);
-      setcheckout(response.data.checkout);
-      return true;
+    try {
+      const response = await addToCartApi(data);
+      if (response.success) {
+        applyCartResponse(response.data);
+        return true;
+      }
+      showApiErrors(response);
+      return false;
+    } catch {
+      return false;
     }
-    showApiErrors(response);
-    return false;
   };
 
   return (
-    <CartContext.Provider value={{ addToCart, carts, checkout }}>
+    <CartContext.Provider
+      value={{ emptyCart, addToCart, carts, checkout, isPending }}
+    >
       {children}
     </CartContext.Provider>
   );

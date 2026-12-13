@@ -1,20 +1,20 @@
-interface getCartsApiInterface {
+import { ProductItemInterface } from "./ProductInterface";
+
+export interface getCartsApiInterface {
   data: {
     carts: CartInterface[];
     checkout: CheckoutInterface;
   };
 }
 
-interface CartInterface {
+export interface CartInterface {
   id: number;
   qty: number;
-  item: {
-    id: number;
-  };
-  product: { id: number };
+  item: ProductItemInterface;
+  product: { id: number; name_en: string; slug: string };
 }
 
-interface CheckoutInterface {
+export interface CheckoutInterface {
   shipping_method: string;
   shipping_method_prettified: string;
   total_club_point: number;
@@ -45,7 +45,7 @@ interface CheckoutInterface {
   total_wallet_used_prettified: string;
 }
 
-interface AddToCartDataInterface {
+export interface AddToCartDataInterface {
   product_item_id: number;
   qty: number;
 }

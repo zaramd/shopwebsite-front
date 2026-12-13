@@ -66,12 +66,10 @@ const LoginModal = ({ showLoginModal }: PropsInterface) => {
       setQuery({ login: null });
 
       const nextPath = searchParams.get("next");
-      const safeNextPath =
-        nextPath && nextPath.startsWith("/") && !nextPath.startsWith("//")
-          ? nextPath
-          : "/";
-      router.replace(safeNextPath);
-      router.refresh();
+      if (nextPath && nextPath.startsWith("/") && !nextPath.startsWith("//")) {
+        router.replace(nextPath);
+        router.refresh();
+      }
     }
     showApiErrors(response);
   };

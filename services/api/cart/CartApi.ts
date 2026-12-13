@@ -3,6 +3,10 @@ import { cookies } from "next/headers";
 import { api, authApi } from "../config";
 import { safeAction } from "../safeAction";
 import { useIsLoggedIn, userHasCartToken } from "@/services/hooks/serverHooks";
+import {
+  AddToCartDataInterface,
+  getCartsApiInterface,
+} from "@/services/types/CartInterface";
 
 const prefix = "/carts";
 interface SetCartTokenInterface {
@@ -47,6 +51,7 @@ export const addToCartApi = async (data: AddToCartDataInterface) => {
     return response.data;
   });
 };
+
 export const getCartsApi = async () => {
   return safeAction(async () => {
     const response = await authApi.get<getCartsApiInterface>(prefix, {
